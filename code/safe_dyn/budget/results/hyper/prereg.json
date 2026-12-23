@@ -1,0 +1,15 @@
+{
+ "HYPER": {
+  "timestamp": "2026-12-15 05:31 EST",
+  "written": "after the code-vs-spec audit (fresh Sonnet reader; fixes: decision-check crash, missing summary/T1-T3, within-caste share, M4 theta-redrawn PPC variant, ppp cap, non-converged grid points excluded, (1,1,1) baseline refit with the same optimizer for T2) and a 2-task timing pilot (4.6 s, 2.7 s per grid task; only seconds, convergence and pair counts printed). Before any grid log-likelihood, PPC or regret is seen. (A first grid launch ran for under a minute before this file existed because the folder was missing; it was stopped and its output deleted unread.)",
+  "spec": "ideas/spec-overnight-2026-12-15.md Run 4 as amended (LOVO primary); code budget/hyper.py",
+  "design": "M3 with alpha_v ~ N(mu, s_a^2), beta ~ N(0, s_b^2), Bfree ~ N(0, s_B^2); MAP-pooled (L-BFGS-B, maxiter 20000). Random surveys 10% and 20%, reps 0, 1. LOVO (primary): 10 folds of villages [rep, 2090]; in fold villages a random half of the interviewees is held out [v, rep, 2091, 100 s]; score = log-lik of pairs revealed only by the held-out rows (survey data; the true network is not used). Held-out interviewees (secondary): 20% of every village's interviewees [v, rep, 2092, 100 s]. Grid one at a time over {0.5, 1, 2} around (1, 1, 1), then the combination of per-axis bests; chosen per share by LOVO log-lik summed over reps and folds (argmax; non-converged fits excluded). PPC on the 20% surveys: replicate the observed pairs under M3-NUTS (survey-share p20) and M4 (Run 3 fit; with fitted theta, and a variant with theta redrawn from N(0, sigma_th^2)); statistics averaged over villages: interviewee degree mean, SD, max, within-caste tie share, ties, triangles among observed ties; 100 draws. Decision check: MAP-pooled refit at the chosen values vs a (1,1,1) refit with the same optimizer; survey-share's fixed-dose MAP-pooled job (seeds, draws, candidates); regret at a 10% budget on the 10% and 20% surveys.",
+  "predictions": {
+   "T1": "the selected s_alpha is not 1 (per share; SUPPORTED if not 1 at both 10% and 20%, MIXED if at one).",
+   "T2": "|regret(tuned) - regret(base (1,1,1))| < 0.01 at a 10% budget, on both the 10% and 20% surveys (paired mean).",
+   "T3": "M3 fails the degree-SD PPC: upper-tail ppp P(rep SD >= observed SD) < 0.05 in both reps; M4 (fitted theta) passes: ppp >= 0.05 in both reps. The theta-redrawn M4 variant is reported, exploratory."
+  },
+  "seen_before_filing": "two grid tasks' seconds, convergence flags and pair counts. No log-likelihood, PPC or regret.",
+  "decisions": "LOVO reading (half the interviewees of a fold village held out, survey rows scored) is ours, disclosed; 10 folds as the spec allows."
+ }
+}

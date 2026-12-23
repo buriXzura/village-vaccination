@@ -1,0 +1,2 @@
+{"filed": "2026-12-22, before any EM safety job", "note": "Reference: M4-NUTS unsafe 0.206, M4-plug 0.397 on the same 272 cases.",
+ "ES1": "EM-draw is less safe than M4-NUTS: paired unsafe difference > 2 SE", "ES2": "EM-draw is safer than EM-point: paired difference < 0 by more than 2 SE"}

@@ -1,0 +1,24 @@
+{
+ "0.1": {
+  "h": [
+   0.5,
+   1.0,
+   0.5
+  ],
+  "success": true,
+  "nit": 117,
+  "base_success": true,
+  "repro_max_diff_vs_ss": 0.0
+ },
+ "0.2": {
+  "h": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "success": true,
+  "nit": 124,
+  "base_success": true,
+  "repro_max_diff_vs_ss": 3.8794749390724803e-07
+ }
+}

@@ -1,0 +1,11 @@
+# Python 3.11
+numpy==2.4.6
+scipy==1.17.1
+jax==0.10.2
+jaxlib==0.10.2
+numpyro==0.22.0
+matplotlib==3.11.2
+networkx==3.6.1
+# only for the logistic-regression and boosted-tree baselines (version not pinned)
+scikit-learn
+threadpoolctl

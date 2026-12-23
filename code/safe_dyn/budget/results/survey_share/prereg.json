@@ -1,0 +1,45 @@
+{
+ "SS": {
+  "timestamp": "2026-12-03T19:32",
+  "written": "after the fit gate and the 3-village pilot (v14, v21, v60, rep 0), before the full run. The pilot planner jobs (pilot.jsonl) computed scores, but only gate checks (oracle reproduction, acq-ask degrees, acq-survey fallbacks) and seconds were printed; no score, plan or regret was opened. Pilot fits used alone fits for the 3 villages only; the full fits are re-run with the same seeds.",
+  "spec": "ideas/spec-survey-share-2026-12-03.md; code budget/survey_share.py, gate_ss.py, summ_ss.py",
+  "design": {
+   "jobs": "68 villages x 2 replicates, R = 1.0, loss (a) only ('mean' greedy). Budgets 5/10/15% from nested sets to ceil(0.15 n).",
+   "survey": "per (village, rep) one permutation [v, rep, 2031]; share s survey = first ceil(s n) households; s in {0, 5, 10, 20, 40}%. Every pair touching an interviewee is seen.",
+   "pooled_fits": "one joint M3 fit per (share, rep), s = 5-40%: MAP (L-BFGS) and NUTS (4 chains x 1000 after 1000 warm-up, target 0.9; 100 draws thinned evenly). Seeds as budget-M3.",
+   "cold_start": "s = 0%: 4 size-balanced folds of 17 (seed 2032; villages sorted by n, each block of 4 assigned by a random permutation; the same folds in both reps). Per fold, one joint fit with the other 51 villages' 20% surveys (rep's permutation) and the 17 held-out villages contributing no rows, so their alpha_v | mu ~ N(mu, 1) is drawn jointly by NUTS and equals mu at the MAP. 4 fits per rep.",
+   "alone_fits": "per village and share 5-40%: alpha ~ N(0, sqrt 2), beta and free B ~ N(0, 1), same likelihood; MAP and NUTS (same settings).",
+   "planner": "as budget-M3: M = 100 worlds (seed [v, rep, 13, share index]); planning draws 1000 [v, rep, 10, 1]; oracle 2000 [v, rep, 10, 3]; candidates top max(40, 2 k_max) by posterior expected degree (model), observed degree (observed-only), true degree (oracle).",
+   "arms": "NUTS-pooled, MAP-pooled (all shares; s = 0 uses the cold-start fold fit); NUTS-alone, MAP-alone, observed-only, blind (D_i for interviewees, O_i for others, top K), acq-survey (20 draws [v, rep, 2033, share index, d]) at 5-40%; acq-ask (20 draws [v, rep, 2035, d]), random (20 draws [v, rep, 2034, d]), oracle once per (village, rep). Random-draw arms: loss = mean over the 20 draws.",
+   "acq_rules": "acq-survey: repeat until k_max dosed: pick an interviewee uniformly, dose a uniform undosed household from its row; if the pick has no undosed neighbour, redraw; if no interviewee has one, dose a uniform undosed household (counted as a fallback). acq-ask: pick a household uniformly from the village, it names a uniform true neighbour, dose it if undosed (isolated picks name no one). acq-ask uses K extra answers from the true network, which the survey arms do not have.",
+   "scoring": "true A, 5000 cascades [v, rep, 10, 2] shared by all arms in a job (identical to budget-M3's R = 1.0 scoring draws for reps 0-1).",
+   "regret": "r = (L_arm - L_oracle) / (L(empty) - L_oracle), loss (a), same K; jobs with denominator <= 0 excluded and counted. SEs: village-clustered bootstrap (2000)."
+  },
+  "predictions": {
+   "S1": "r_NUTS-pooled < r_observed at every s in {5, 10, 20, 40}%, and (r_observed - r_NUTS-pooled) at 5% > at 20%. 10% budget.",
+   "S2": "r_NUTS-pooled < r_NUTS-alone at 5% and at 10%, and (r_NUTS-alone - r_NUTS-pooled) at 5% > at 40%.",
+   "S3": "at s = 0%: r_NUTS-pooled < r_random.",
+   "S4": "r_NUTS-pooled < r_acq-ask at s = 10% and 20%; and r_NUTS-pooled < r_acq-survey at every s >= 5%.",
+   "S5": "at s = 0%: r_MAP-pooled - r_NUTS-pooled > 0.02.",
+   "rule": "Each comparison is on the means at the 10% budget; SEs reported alongside, no significance requirement unless stated."
+  },
+  "descriptive": [
+   "r against s for every arm (headline figure), at 5/10/15%",
+   "NUTS - MAP gap against s, pooled and alone",
+   "posterior sd of alpha_v against s, pooled vs alone",
+   "share of picks that are non-interviewees (addendum C1), per arm and s",
+   "the s at which pooled NUTS matches acq-ask, if any",
+   "20% cell next to budget-M3's 20% numbers (different survey draw; should agree within noise)"
+  ],
+  "gate": {
+   "G1": "MAP pooled 20% rep 0: mu -2.509 (budget-M3 -2.576); all 5 beta and 14 B signs match.",
+   "fits": "pooled 5-40% and 4 cold folds (rep 0): 0 divergences, R-hat <= 1.009.",
+   "G2": "MAP-alone corner (|beta| or |B| > 3) at 5%: 0 of 3 pilot villages; full share reported in results.",
+   "G3": "cold-start mu (NUTS) per fold -2.562, -2.489, -2.502, -2.454 (sd 0.146) vs full 20% -2.511 (0.130).",
+   "G4": "acq-ask mean pick degree > village mean in 3/3 pilot villages (10.3 vs 7.9, 12.7 vs 9.5, 10.8 vs 8.6).",
+   "oracle_reproduction": "oracle 'mean' order equals budget-M3's in 3/3 pilot jobs.",
+   "timing": "pilot jobs 787, 1067, 1636 s (3 workers); fits about 3 min per rep. Projected full run 5-6 h at 9 workers. No cuts."
+  },
+  "cuts": "none"
+ }
+}

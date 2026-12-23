@@ -1,0 +1,6 @@
+{
+ "filed": "2026-12-23, before any run",
+ "EA1": "20% survey, doses 5%: EM hub-first beats EM random by > 2 SE",
+ "EA2": "20%, doses 10%: EM hub-first beats EM random (mean > 0)",
+ "EA3": "20%, doses 10%: EM hub-first has lower regret than the full model's hub-first (mean < 0)"
+}

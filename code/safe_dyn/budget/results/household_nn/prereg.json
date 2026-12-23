@@ -1,0 +1,31 @@
+{
+ "NN": {
+  "timestamp": "2026-12-11 00:24 EST",
+  "written": "after the fits (6 (share, rep) cells, 156 fits), the code-vs-spec audit (fresh Sonnet reader), Amendment 1 and the 18-job pilot (9 largest villages x reps 0-1) at 9 workers, before the full run. Fit stage printed only chosen s_w and sigma, P0a/P0b and gradient norms; the pilot printed gates and seconds only. No validation or test log-likelihood, regret or Ek-degree correlation was opened. Prediction text unchanged from the spec.",
+  "spec": "ideas/spec-household-nn-2026-12-10.md incl. Amendment 1; code budget/household_nn.py",
+  "design": {
+   "models": "pooled m3 (M3), nn (alpha_v + h(x_i) + h(x_j) + g(pair); 16-unit tanh MLPs, no output biases, hidden weights and biases ~ N(0, s_w^2), output layers start at 0), m3_theta, nn_theta (theta ~ N(0, sigma^2), one sigma); dyad-level joint MAP, L-BFGS, MAXIT 50000.",
+   "nn_inputs": "x_i = leader, max education and rooms (village-median imputed), standardised over the 68 villages' households, caste one-hot (5); g = |de|, de sum, |dr|, dr sum, same caste, caste-pair one-hot (15). Inits N(0, 1/fan_in), biases 0.1 N(0,1), seeds [seed, 2063], best of 3 by training objective.",
+   "splits": "test ceil(0.2 m) per village [v, rep, 2061]; validation ceil(0.2 of the rest) [v, rep, 2062]; s_w in {0.3, 1, 3} and sigma in {0, .25, .5, .75, 1} chosen on validation from train-only fits; nn_theta reuses nn's s_w; test log-lik from train+val fits at the chosen values (m3 train and train+val fits start cold, audit item 5); planning fits on all observed dyads.",
+   "amendment1": "m3 planning arm = survey-share's saved MAP (byte-identical); P0b reported only; m3_theta planning fit warm-starts from the saved MAP with theta = 0; nn and nn_theta planning fits warm-start from the previous (train+val) stage.",
+   "arms": "m3, nn, m3_theta, nn_theta (Ek-rank, stable sort), scaled (interviewed: observed degree; else observed ties x (n-1)/interviewed count), observed (= survey-share 'blind'); oracle, L(empty), random reused (recomputed and gated). Shares 5/10/20%, reps 0-1, budgets 5/10/15%, R = 1, scoring draws [v, rep, 10, 2], NSCORE 5000."
+  },
+  "gate": {
+   "P0a": "dyad vs grouped log-lik at survey-share's saved MAP: max |diff| 1.5e-11 (< 1e-8) in all 6 cells: PASS.",
+   "P0b": "m3 refit warm-started from the saved MAP: 4.4e-5 to 5.9e-5 in 5 cells, 1.15e-4 at s10_r1 (exceeds 1e-4; reported to the thinking chat; Amendment 1 makes P0b report-only and the m3 arm the saved MAP itself).",
+   "G1_R": "pilot 18 jobs: 0 failures in G1, n/K/p, L(empty), oracle scores, random orders and scores, observed = survey-share blind order.",
+   "G3": "all 156 fits success; max gradient norm 7.33 among planning fits, 24.0 overall (unchosen nn train fit, s_w = 3).",
+   "diagnostic": "m3 Ek-rank vs ablation's Ek-rank (same saved MAP): dosed sets equal in 33 of 36 pilot cells; the 3 others are exact ties (Ek differences 1e-15) at a budget boundary.",
+   "seconds": "fits ~25 min wall at 6 workers; pilot 99-101 s per job, 201 s wall for 18 jobs at 9 workers; projected 1.8 CPU-h, ~12 min wall for 136 jobs. No cuts."
+  },
+  "predictions": {
+   "NN1": "held-out test log-likelihood (summed over villages) higher for nn than m3 in all 6 (share, rep) cells.",
+   "NN2": "at s = 10%, paired regret nn - m3 within +-0.01 (point estimate; b = 10%).",
+   "NN3": "m3_theta < m3 at s = 10% (paired diff > 2 SE).",
+   "NN4": "at s = 10%, nn_theta - m3_theta within +-0.01 (point estimate).",
+   "NN5": "mean over villages of corr(Ek, true degree) differs between nn and m3 by < 0.02 at every share."
+  },
+  "seen_before_filing": "chosen s_w (0.3 in all cells), sigma-hat (identical for m3_theta and nn_theta: 0.5 rep 0; 0.25 rep 1 at 5/10%, 0.5 at 20%), MAP theta sd 0.06-0.28, fit success/gradient norms/iterations, P0a/P0b, pilot gate booleans and seconds. fits_preamend.json (pre-amendment fits) also holds val/test log-liks; not opened.",
+  "cuts": "none"
+ }
+}

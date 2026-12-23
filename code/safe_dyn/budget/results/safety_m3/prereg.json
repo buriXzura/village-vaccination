@@ -1,0 +1,20 @@
+{
+ "SAFETY_M3": {
+  "timestamp": "2026-12-15 04:54 EST",
+  "written": "after the code-vs-spec audit (fresh Sonnet reader; 2 gate bugs fixed: sorted seen comparison in Run 2, vacuous alpha-mean check in Run 1 removed and replaced by the order gate), the M3-VI fits and the 6-job pilot at 4 workers (run concurrently with Run 2's pilot at 5 workers), before the full run. Pilot printed gates and seconds only.",
+  "spec": "ideas/spec-overnight-2026-12-15.md Run 1; code budget/safety_m3.py",
+  "design": "68 villages x reps 0,1 x R {1.0, 1.2}; survey-share 20% random surveys; arms M3-NUTS (p20_nuts, 100 draws -> 100 worlds), M3-MAP (100 worlds), M3-VI (m3.fit_vi on the same surveys, 100 draws), observed, r0p (run3.r0p_world), oracle; run 3's rule: greedy 'bad' over the top 20 households by observed degree, k = fewest of 1..15 with own P(bad) <= 0.1, else infeasible (k = 15, scored at 15); bad = outbreak > 25% n from 3 seeds; 1000 plan draws [v,rep,10R,1,0,20], 1000 eval draws [v,rep,10R,2,0,20]; unsafe = true P(bad) > 0.12; SE village-clustered bootstrap; pooled = all 4 rows per village (2 reps x 2 R).",
+  "gate": {
+   "pilot": "6 jobs (v14, v21, v60 x R 1.0, 1.2, rep 0): observed order equals run 3's code path 6/6; NUTS order equals survey-share NUTS-pooled@20 3/3 (R = 1); seen equals survey-share 6/6.",
+   "M3-VI": "fit in 12 s / 7 s (reps 0/1), 20000 Adam steps; ELBO change over the last half -0.67 / +0.04.",
+   "projection": "3.7 h wall at 4 workers (pilot includes one extra gate greedy per R = 1 job)."
+  },
+  "predictions": {
+   "S1": "unsafe share, observed > M3-MAP > M3-NUTS, each gap > 2 SE (village-clustered), pooled over R.",
+   "S2": "M3-NUTS unsafe share <= 0.30 (pooled).",
+   "S3": "mean k, M3-NUTS > M3-MAP (pooled; infeasible arms enter with k = 15)."
+  },
+  "seen_before_filing": "gate booleans, seconds, VI ELBO diagnostics. No P(bad), k, or unsafe share opened.",
+  "decisions": "conservative readings, disclosed: infeasible arms count with k = 15 and their truth at k = 15; S3 has no SE criterion (spec states none); M3-VI included (fit < 1 h, as the spec allows); candidate set run 3's (top 20 by observed degree) for every arm incl. oracle."
+ }
+}

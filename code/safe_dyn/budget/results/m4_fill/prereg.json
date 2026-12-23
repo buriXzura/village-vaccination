@@ -1,0 +1,22 @@
+{
+ "M4_FILL": {
+  "timestamp": "2026-12-15 13:05 EST",
+  "written": "after the fresh-reader audit (Sonnet; no bugs; fixes: L-BFGS-B maxfun 1e6, ftol 1e-12, gtol 1e-6, per-start message/nfev and best tau/sigma saved), the 4 NUTS fits (5%, 10% x reps 0, 1), the 6 MAP fits and the 18-job pilot at 8 workers. Before any regret, unsafe share, or MAP tau_B / sigma_th value or collapse flag is seen.",
+  "spec": "ideas/spec-m4-fill-2026-12-15.md; code budget/m4_fill.py",
+  "design": "Part A (20% random surveys): M4-MAP = joint mode of M4's posterior in its non-centred parameters, tau_B and sigma_th on the constrained scale (optimised as logs, no Jacobian, as m3.fit_map), 3 starts (NUTS means, default, jittered default), best objective kept; M4-plug = posterior means over the 100 thinned NUTS draws of alpha, beta, B_v and theta (posterior mean of B_v and theta, not of the non-centred coordinates). 100 worlds with the NUTS arm's world seeds [v, rep, 13, 3]. Fixed doses (survey-share's R = 1 job, b5/b10) and safety (Run 1's rule, R 1.0/1.2), copies of m4.job. Collapse flag: MAP tau_B or sigma_th < 1/4 of the same rep's NUTS median (still scored). Part B (5%, 10%): M4-NUTS (new fits, as m4.run_fit) and M4-MAP, fixed doses only, world seeds [v, rep, 13, si] (si = 1, 2). Comparators: survey-share NUTS-pooled / MAP-pooled at the same share; Run 3 M4-NUTS at 20%; Run 1 M3-MAP / M3-NUTS for safety. Regret as m4.summary; SE village-clustered bootstrap.",
+  "gate": {
+   "pilot": "18 jobs (v14, v21, v60, rep 0; all 6 share x arm units) at 8 workers: L(empty) and seen survey equal survey-share 18/18; this file's fixed-dose and R = 1.0 safety paths given Run 3's M4-NUTS draws reproduce Run 3's orders 3/3 each; M3-NUTS through the same worlds/greedy reproduces survey-share's NUTS-pooled order at 5% and 10%, 3/3 each.",
+   "fits": "NUTS 5%/10%: 0 divergences in all 4; R-hat max 1.0057; ESS min 873 (mu, beta, Bfree, tau_B, sigma_th); diag pass all 4. MAP: best start converged (ftol) in all 6; converged starts agree within 1.2e-5 nats; 3 of 18 starts (jittered or default) hit NaN within 50 iterations and stopped (ABNORMAL), excluded by the best-objective rule.",
+   "projection": "42 CPU-h; 5.3 h wall at 8 workers (pilot per-unit mean x 136)."
+  },
+  "predictions": {
+   "F1": "fixed doses, 20%, b10: |r(M4-MAP) - r(M4-NUTS)| <= 0.01 (paired mean).",
+   "F2": "safety pooled over R: unsafe share M3-MAP - M4-MAP > 2 SE.",
+   "F3": "safety pooled: |unsafe M4-MAP - M4-NUTS| < 2 SE.",
+   "F4": "fixed doses b10: gain = r(M3-NUTS) - r(M4-NUTS); paired mean (gain10 - gain20) >= 0.",
+   "F5": "exploratory: gain at 5%, report only."
+  },
+  "seen_before_filing": "fit diagnostics (divergences, R-hat, ESS, leapfrog steps), MAP objective values / convergence messages / iteration counts, pilot gate booleans and seconds. Not seen: tau_B / sigma_th posteriors at 5%/10%, MAP tau_B / sigma_th, collapse flags, any score.",
+  "decisions": "MAP without the log-Jacobian (density mode for tau, sigma); M4-plug uses posterior means of B_v and theta; NaN starts excluded; spec's 'report projection before the full run' read as: record it here and in the status note, then launch (no reply expected)."
+ }
+}

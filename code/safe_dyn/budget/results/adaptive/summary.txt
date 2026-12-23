@@ -1,0 +1,164 @@
+{
+ "n_jobs": 136,
+ "verdicts": {
+  "A1": "SUPPORTED",
+  "A2": "NOT SUPPORTED",
+  "A3": "NOT SUPPORTED",
+  "A4": "NOT SUPPORTED",
+  "A5": "NOT SUPPORTED",
+  "A6": "SUPPORTED"
+ }
+}
+
+== budget 5%: regret (SE)
+  MAP-pooled
+    random         0.264 (0.012)   0.222 (0.012)   0.176 (0.011)
+    hub-first      0.209 (0.013)   0.121 (0.010)   0.072 (0.007)
+    plan-check     0.231 (0.013)   0.155 (0.011)   0.100 (0.009)
+    snowball       0.247 (0.013)   0.192 (0.010)   0.159 (0.010)
+  observed
+    random         0.440 (0.012)   0.363 (0.012)   0.308 (0.012)
+    hub-first      0.238 (0.013)   0.127 (0.010)   0.080 (0.008)
+    plan-check     0.279 (0.014)   0.173 (0.013)   0.119 (0.010)
+    snowball       0.383 (0.012)   0.298 (0.011)   0.246 (0.009)
+  blind
+    random         0.433 (0.013)   0.353 (0.012)   0.298 (0.012)
+    hub-first      0.233 (0.013)   0.117 (0.010)   0.069 (0.007)
+    plan-check     0.275 (0.014)   0.164 (0.013)   0.106 (0.010)
+    snowball       0.379 (0.012)   0.291 (0.010)   0.235 (0.009)
+
+== budget 10%: regret (SE)
+  MAP-pooled
+    random         0.197 (0.009)   0.165 (0.007)   0.127 (0.007)
+    hub-first      0.181 (0.007)   0.134 (0.007)   0.098 (0.006)
+    plan-check     0.182 (0.008)   0.148 (0.007)   0.114 (0.006)
+    snowball       0.198 (0.008)   0.144 (0.007)   0.125 (0.007)
+  observed
+    random         0.435 (0.009)   0.348 (0.010)   0.283 (0.009)
+    hub-first      0.290 (0.010)   0.163 (0.008)   0.107 (0.007)
+    plan-check     0.318 (0.010)   0.202 (0.011)   0.135 (0.008)
+    snowball       0.399 (0.009)   0.298 (0.008)   0.233 (0.007)
+  blind
+    random         0.403 (0.011)   0.334 (0.010)   0.275 (0.009)
+    hub-first      0.275 (0.009)   0.165 (0.009)   0.108 (0.007)
+    plan-check     0.297 (0.010)   0.202 (0.011)   0.134 (0.008)
+    snowball       0.382 (0.010)   0.290 (0.008)   0.227 (0.007)
+
+== budget 15%: regret (SE)
+  MAP-pooled
+    random         0.156 (0.007)   0.127 (0.005)   0.102 (0.004)
+    hub-first      0.151 (0.005)   0.121 (0.005)   0.101 (0.005)
+    plan-check     0.153 (0.005)   0.131 (0.006)   0.104 (0.005)
+    snowball       0.155 (0.006)   0.120 (0.005)   0.097 (0.005)
+  observed
+    random         0.327 (0.007)   0.337 (0.008)   0.274 (0.008)
+    hub-first      0.240 (0.009)   0.194 (0.007)   0.135 (0.007)
+    plan-check     0.253 (0.008)   0.225 (0.008)   0.158 (0.007)
+    snowball       0.308 (0.007)   0.296 (0.007)   0.234 (0.006)
+  blind
+    random         0.282 (0.008)   0.279 (0.008)   0.234 (0.007)
+    hub-first      0.224 (0.008)   0.189 (0.008)   0.140 (0.007)
+    plan-check     0.229 (0.009)   0.211 (0.010)   0.159 (0.007)
+    snowball       0.269 (0.008)   0.260 (0.007)   0.217 (0.006)
+
+== differences at 10% budget
+  10|hub-first-random                  -0.017 (0.008)
+  10|hub-first-random|observed         -0.144 (0.012)
+  10|plan-check-random                 -0.015 (0.008)
+  10|plan-check-random|observed        -0.117 (0.011)
+  10|snowball-random                   +0.001 (0.007)
+  10|snowball-random|observed          -0.036 (0.010)
+  10|plan-check-hub-first              +0.001 (0.004)
+  10|snowball-hub-first                +0.018 (0.006)
+  10|random|observed-MAP               +0.237 (0.011)
+  10|hub-first|observed-MAP            +0.110 (0.007)
+  10|plan-check|observed-MAP           +0.136 (0.008)
+  10|snowball|observed-MAP             +0.201 (0.011)
+  15|hub-first-random                  -0.031 (0.007)
+  15|hub-first-random|observed         -0.184 (0.014)
+  15|plan-check-random                 -0.016 (0.006)
+  15|plan-check-random|observed        -0.146 (0.014)
+  15|snowball-random                   -0.021 (0.007)
+  15|snowball-random|observed          -0.049 (0.011)
+  15|plan-check-hub-first              +0.014 (0.005)
+  15|snowball-hub-first                +0.010 (0.007)
+  15|random|observed-MAP               +0.183 (0.010)
+  15|hub-first|observed-MAP            +0.029 (0.005)
+  15|plan-check|observed-MAP           +0.053 (0.006)
+  15|snowball|observed-MAP             +0.154 (0.010)
+  20|hub-first-random                  -0.029 (0.007)
+  20|hub-first-random|observed         -0.176 (0.013)
+  20|plan-check-random                 -0.013 (0.006)
+  20|plan-check-random|observed        -0.148 (0.012)
+  20|snowball-random                   -0.002 (0.006)
+  20|snowball-random|observed          -0.050 (0.010)
+  20|plan-check-hub-first              +0.016 (0.005)
+  20|snowball-hub-first                +0.027 (0.007)
+  20|random|observed-MAP               +0.156 (0.010)
+  20|hub-first|observed-MAP            +0.009 (0.004)
+  20|plan-check|observed-MAP           +0.022 (0.005)
+  20|snowball|observed-MAP             +0.108 (0.008)
+  hub-first@10-random@20               +0.054 (0.007)
+  plan-check@10-random@20              +0.055 (0.007)
+  snowball@10-random@20                +0.071 (0.007)
+  hub-first@15-random@20               +0.007 (0.007)
+  plan-check@15-random@20              +0.022 (0.006)
+  snowball@15-random@20                +0.017 (0.007)
+  hub-first@20-random@20               -0.029 (0.007)
+  plan-check@20-random@20              -0.013 (0.006)
+  snowball@20-random@20                -0.002 (0.006)
+
+== predictions {
+ "A1": {
+  "hub": 0.18078339559706708,
+  "plan": 0.1821537425651071,
+  "random": 0.19728380942149823,
+  "holds": true
+ },
+ "A2": {
+  "best10": "hub-first",
+  "adv10": 0.016500413824431154,
+  "best20": "hub-first",
+  "adv20": 0.02873136406350947,
+  "holds": false
+ },
+ "A3": {
+  "plan": 0.1821537425651071,
+  "hub": 0.18078339559706708,
+  "holds": false
+ },
+ "A4": {
+  "best15": "hub-first",
+  "r_best15": 0.13413061067416218,
+  "random20": 0.1268021072845946,
+  "diff": {
+   "mean": 0.007328503389567605,
+   "se": 0.006689409163100224,
+   "n": 136
+  },
+  "best10": "hub-first",
+  "r_best10": 0.18078339559706708,
+  "diff10": {
+   "mean": 0.053981288312472495,
+   "se": 0.006788032038086361,
+   "n": 136
+  },
+  "holds": false
+ },
+ "A5": {
+  "snow": 0.1982950420477591,
+  "random": 0.19728380942149823,
+  "hub": 0.18078339559706708,
+  "holds": false
+ },
+ "A6": {
+  "gap_hub": 0.1095740993384474,
+  "gap_random": 0.2374820016099085,
+  "holds": true
+ }
+}
+
+== interviewee degree / village mean {'10|random': 1.011, '10|hub-first': 1.319, '10|plan-check': 1.251, '10|snowball': 1.113, '15|random': 1.015, '15|hub-first': 1.387, '15|plan-check': 1.293, '15|snowball': 1.121, '20|random': 1.018, '20|hub-first': 1.395, '20|plan-check': 1.297, '20|snowball': 1.119}
+== oracle 10% picks interviewed {'10|random': 0.107, '10|hub-first': 0.251, '10|plan-check': 0.217, '10|snowball': 0.146, '15|random': 0.162, '15|hub-first': 0.414, '15|plan-check': 0.353, '15|snowball': 0.225, '20|random': 0.209, '20|hub-first': 0.539, '20|plan-check': 0.465, '20|snowball': 0.291}
+== Jaccard hub vs plan interviewees {'10': 0.724, '15': 0.655, '20': 0.621}
+== fits by round {"0": {"random": {"mu": [-2.573, -2.479, -2.513, -2.511, -2.473, -2.475, -2.509], "alpha_sd": [0.347, 0.341, 0.325, 0.32, 0.312, 0.305, 0.311]}, "hub-first": {"mu": [-2.573, -2.633, -2.66, -2.623, -2.592, -2.57, -2.562], "alpha_sd": [0.347, 0.309, 0.32, 0.311, 0.312, 0.319, 0.323]}, "plan-check": {"mu": [-2.573, -2.591, -2.632, -2.618, -2.653, -2.689, -2.71], "alpha_sd": [0.347, 0.331, 0.312, 0.309, 0.328, 0.324, 0.324]}, "snowball": {"mu": [-2.573, -2.54, -2.528, -2.517, -2.525, -2.511, -2.53], "alpha_sd": [0.347, 0.318, 0.299, 0.3, 0.298, 0.295, 0.298]}}, "1": {"random": {"mu": [-2.552, -2.534, -2.508, -2.563, -2.563, -2.57, -2.596], "alpha_sd": [0.342, 0.345, 0.339, 0.332, 0.328, 0.329, 0.321]}, "hub-first": {"mu": [-2.552, -2.654, -2.609, -2.535, -2.495, -2.515, -2.511], "alpha_sd": [0.342, 0.316, 0.312, 0.301, 0.312, 0.317, 0.317]}, "plan-check": {"mu": [-2.552, -2.592, -2.623, -2.658, -2.646, -2.632, -2.623], "alpha_sd": [0.342, 0.315, 0.297, 0.297, 0.294, 0.297, 0.294]}, "snowball": {"mu": [-2.552, -2.466, -2.457, -2.465, -2.467, -2.471, -2.473], "alpha_sd": [0.342, 0.33, 0.318, 0.31, 0.297, 0.293, 0.291]}}}

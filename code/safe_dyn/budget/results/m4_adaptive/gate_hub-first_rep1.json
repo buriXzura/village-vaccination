@@ -1,0 +1,15 @@
+{
+ "rule": "hub-first",
+ "rep": 1,
+ "reuse": {
+  "0": true,
+  "2": false,
+  "6": false
+ },
+ "mismatch": {
+  "0": []
+ },
+ "reuse_file_exists": {
+  "0": true
+ }
+}

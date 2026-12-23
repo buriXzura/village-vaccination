@@ -1,0 +1,129 @@
+{
+ "n_jobs": 136,
+ "gate_fail": 0,
+ "verdicts": {
+  "C1": "SUPPORTED",
+  "C2": "SUPPORTED",
+  "C3": "NOT SUPPORTED",
+  "C4": "SUPPORTED"
+ }
+}
+
+== budget 5%: regret (SE), MAP-pooled / observed / blind
+  10% random           0.264 (0.012)   0.440 (0.012)   0.433 (0.013)
+  10% hub-first        0.209 (0.013)   0.238 (0.013)   0.233 (0.013)
+  10% hub-one-shot     0.221 (0.013)   0.259 (0.014)   0.254 (0.014)
+  10% most-named       0.235 (0.012)   0.315 (0.013)   0.312 (0.012)
+  10% true-degree      0.154 (0.009)   0.022 (0.003)   0.018 (0.003)
+  20% random           0.176 (0.011)   0.308 (0.012)   0.298 (0.012)
+  20% hub-first        0.072 (0.007)   0.080 (0.008)   0.069 (0.007)
+  20% hub-one-shot     0.097 (0.008)   0.119 (0.009)   0.109 (0.009)
+  20% most-named       0.133 (0.008)   0.165 (0.011)   0.161 (0.011)
+  20% true-degree      0.116 (0.008)   0.013 (0.002)   0.008 (0.002)
+
+== budget 10%: regret (SE), MAP-pooled / observed / blind
+  10% random           0.197 (0.009)   0.435 (0.009)   0.403 (0.011)
+  10% hub-first        0.181 (0.007)   0.290 (0.010)   0.275 (0.009)
+  10% hub-one-shot     0.186 (0.008)   0.305 (0.011)   0.284 (0.010)
+  10% most-named       0.188 (0.006)   0.356 (0.010)   0.353 (0.010)
+  10% true-degree      0.140 (0.006)   0.126 (0.004)   0.117 (0.004)
+  20% random           0.127 (0.007)   0.283 (0.009)   0.275 (0.009)
+  20% hub-first        0.098 (0.006)   0.107 (0.007)   0.108 (0.007)
+  20% hub-one-shot     0.105 (0.005)   0.137 (0.007)   0.136 (0.007)
+  20% most-named       0.119 (0.006)   0.181 (0.008)   0.183 (0.008)
+  20% true-degree      0.114 (0.005)   0.009 (0.001)   0.010 (0.002)
+
+== budget 15%: regret (SE), MAP-pooled / observed / blind
+  10% random           0.156 (0.007)   0.327 (0.007)   0.282 (0.008)
+  10% hub-first        0.151 (0.005)   0.240 (0.009)   0.224 (0.008)
+  10% hub-one-shot     0.145 (0.005)   0.245 (0.008)   0.222 (0.007)
+  10% most-named       0.146 (0.005)   0.289 (0.009)   0.275 (0.009)
+  10% true-degree      0.119 (0.005)   0.132 (0.004)   0.131 (0.004)
+  20% random           0.102 (0.004)   0.274 (0.008)   0.234 (0.007)
+  20% hub-first        0.101 (0.005)   0.135 (0.007)   0.140 (0.007)
+  20% hub-one-shot     0.095 (0.004)   0.153 (0.006)   0.152 (0.005)
+  20% most-named       0.103 (0.004)   0.200 (0.007)   0.200 (0.008)
+  20% true-degree      0.099 (0.003)   0.013 (0.001)   0.015 (0.001)
+
+== differences, 10% budget
+  10|hub-one-shot-hub-first          +0.006 (0.005)
+  10|most-named-hub-first            +0.007 (0.006)
+  10|true-degree-hub-first           -0.041 (0.007)
+  10|random-hub-first                +0.017 (0.008)
+  10|most-named-random               -0.010 (0.006)
+  10|random|obs-MAP                  +0.237 (0.011)
+  10|hub-first|obs-MAP               +0.110 (0.007)
+  10|hub-one-shot|obs-MAP            +0.119 (0.008)
+  10|most-named|obs-MAP              +0.169 (0.010)
+  10|true-degree|obs-MAP             -0.014 (0.007)
+  20|hub-one-shot-hub-first          +0.007 (0.005)
+  20|most-named-hub-first            +0.021 (0.007)
+  20|true-degree-hub-first           +0.016 (0.006)
+  20|random-hub-first                +0.029 (0.007)
+  20|most-named-random               -0.008 (0.006)
+  20|random|obs-MAP                  +0.156 (0.010)
+  20|hub-first|obs-MAP               +0.009 (0.004)
+  20|hub-one-shot|obs-MAP            +0.031 (0.005)
+  20|most-named|obs-MAP              +0.062 (0.008)
+  20|true-degree|obs-MAP             -0.105 (0.005)
+  20|gap most-named - gap random     -0.094 (0.011)
+
+== predictions {
+ "C1": {
+  "diff": {
+   "mean": 0.007191019270423431,
+   "se": 0.005338631563992328,
+   "n": 136
+  },
+  "holds": true
+ },
+ "C2": {
+  "hub": 0.09807074322108511,
+  "most_named": 0.11894514103342158,
+  "random": 0.12680210728459454,
+  "holds": true
+ },
+ "C3": {
+  "10": {
+   "mean": -0.04112247369403521,
+   "se": 0.006914321495035521,
+   "n": 136
+  },
+  "20": {
+   "mean": 0.015654226316845005,
+   "se": 0.00583411556857558,
+   "n": 136
+  },
+  "holds": false
+ },
+ "C4": {
+  "most_named": {
+   "mean": 0.06189658228794312,
+   "se": 0.007772293198712617,
+   "n": 136
+  },
+  "random": {
+   "mean": 0.15623913517158836,
+   "se": 0.010131886372968479,
+   "n": 136
+  },
+  "diff": {
+   "mean": -0.09434255288364524,
+   "se": 0.011040063607591627,
+   "n": 136
+  },
+  "holds": true
+ }
+}
+
+== descriptive: coverage of oracle 10% picks, interviewee degree / village mean
+  10|random          coverage 0.107  seen deg 1.011
+  10|hub-first       coverage 0.251  seen deg 1.319
+  10|hub-one-shot    coverage 0.235  seen deg 1.281
+  10|most-named      coverage 0.213  seen deg 1.237
+  10|true-degree     coverage 0.513  seen deg 1.604
+  20|random          coverage 0.209  seen deg 1.018
+  20|hub-first       coverage 0.539  seen deg 1.395
+  20|hub-one-shot    coverage 0.431  seen deg 1.277
+  20|most-named      coverage 0.394  seen deg 1.236
+  20|true-degree     coverage 0.919  seen deg 1.604

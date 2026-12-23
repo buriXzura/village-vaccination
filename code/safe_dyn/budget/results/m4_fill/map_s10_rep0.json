@@ -1,0 +1,49 @@
+{
+ "share": 0.1,
+ "rep": 0,
+ "best": "default",
+ "starts": [
+  {
+   "start": "nuts_means",
+   "fun": 21337.658910735092,
+   "success": true,
+   "nit": 1124,
+   "nfev": 1252,
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "sec": 4.254646062850952,
+   "tau_B": 2.9488873880649438,
+   "sigma_th": 8.640684678399888
+  },
+  {
+   "start": "default",
+   "fun": 21337.658909166177,
+   "success": true,
+   "nit": 1032,
+   "nfev": 1144,
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+   "sec": 3.7135109901428223,
+   "tau_B": 2.94874165854732,
+   "sigma_th": 8.640722385340538
+  },
+  {
+   "start": "jitter",
+   "fun": NaN,
+   "success": false,
+   "nit": 44,
+   "nfev": 84,
+   "message": "ABNORMAL: ",
+   "sec": 0.2479097843170166,
+   "tau_B": 0.9612161998573063,
+   "sigma_th": 0.5268161707706017
+  }
+ ],
+ "fun_spread": 1.5689147403463721e-06,
+ "best_tau_B": 2.94874165854732,
+ "best_sigma_th": 8.640722385340538,
+ "nuts_tau_B_median": 0.5154058841404398,
+ "nuts_sigma_th_median": 0.35485030369231607,
+ "collapse": {
+  "tau_B_collapsed": false,
+  "sigma_th_collapsed": false
+ }
+}

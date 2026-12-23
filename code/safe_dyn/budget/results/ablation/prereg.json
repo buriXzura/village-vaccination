@@ -1,0 +1,32 @@
+{
+ "AB": {
+  "timestamp": "2026-12-08T03:48",
+  "written": "after the fits, the code-vs-spec audit (thinking chat: no contradictions, 6 open choices accepted) and the 9-job pilot at 9 workers (v14, v47, v61, v21, v58, v67, v52, v60, v59; rep 0), before the full run. The pilot printed only gate checks and seconds; no score or regret was opened. Part C (density.json, fits only, descriptive, no prediction) was computed and viewed before filing.",
+  "spec": "ideas/spec-ablation-wrongR-2026-12-08.md; code budget/ablation.py, gate_ab.py, summ_ab.py",
+  "design": {
+   "fits": "MAP only (joint pooled, cold start). Variants no-caste (B=0), no-features (beta=0), density-only (both 0) at 10%, 20% random surveys and the 4 cold-start folds (0%), 2 reps: 36 fits. Full model, alone and folds reused from survey-share fits_rep<r>.npz.",
+   "reuse": "full MAP-pooled (0/10/20%), observed-only (10/20%), MAP-alone (10/20%), the R = 1.0 oracle and L(empty) are taken from survey-share jobs.jsonl; the pilot recomputed and matched them exactly; L(empty) at R = 1.0 and interviewee sets are rechecked in every job.",
+   "Ek-rank": "top K by the full model's MAP Ek (the vector used for the full arm's candidates; interviewees count their exact degree), stable sort.",
+   "partB": "10% survey; R_plan in {0.8, 1.0, 1.5} with planning draws [v, rep, 10, 1]; R_true in {0.8, 1.0, 1.5} with scoring draws [v, rep, 10 R_true, 2]; off-R oracles NPLAN_OR = 2000 draws [v, rep, 10 R, 3]; regret per R_true row against that row's oracle and L(empty).",
+   "partD": "rep 0: survey-share permutation cut at round(0.2 n) (22 of 68 villages have one fewer interviewee than ceil); MAP + NUTS (seed 0); NUTS-pooled planned at 10% budget; compared with survey-share's rep-0 NUTS-pooled 20% cell. Descriptive.",
+   "best_regret": "regret r = (L - L_oracle)/(L(empty) - L_oracle), 10% budget, village-clustered bootstrap SEs."
+  },
+  "gate": {
+   "audit": "thinking chat, 2026-12-08: no contradictions; open choices 1-6 accepted; notes a-d for the summary (alone reused; Part D vs rep-0 cell; WR rows use their own oracle and L(empty); descriptives from saved orders); minor: candidate argsort not stable vs Ek-rank stable (as survey-share), rtag round vs int (same values).",
+   "reproduction": "pilot, 9 jobs: 0 mismatches in L(empty) R=1.0, oracle order, seen sets at 0/10/20, full MAP-pooled orders and scores at 0/10/20, B R_plan=1.0 orders and scores for MAP-pooled and observed.",
+   "fits": "all 36 success; nit 10-117; max gradient norm 1.82. Full model via the new model function reproduces survey-share MAP exactly (0.0 at p10, c0, both reps). no-caste beta within 0.03 of the full beta. density-only mu -2.24 vs full alpha mean -2.55: not comparable baselines (full alpha is for z = 0 and the reference caste pair); the implied mean degree matches instead (density-only/true median 0.995 at 10%, full 0.977). Part D: MAP success, NUTS 0 divergences, R-hat 1.002.",
+   "pilot_time": "9 jobs at 9 workers; per-job time without verification 0.57 of survey-share's (same jobs, measured at 9 workers); projected 49 CPU-h, about 5.5 h wall. No cuts (cut line 9 h)."
+  },
+  "predictions": {
+   "AB1": "|r(no-caste) - r(full)| <= 0.010 at both 10% and 20% surveys.",
+   "AB2": "r(no-features) - r(full) >= 0.020 at 0% and at 10% surveys.",
+   "AB3": "at a 10% survey, r(full) < r(density-only) < r(observed-only).",
+   "AB4": "r(alone) - r(full) > 0 at 10% (MAP-alone reused from survey-share).",
+   "AB5": "0 <= r(Ek-rank) - r(full) <= 0.03 at 10% and 20%.",
+   "WR1": "at a 10% survey, MAP-pooled regret with R_plan != R_true exceeds the R_plan = R_true regret (same R_true row) by at most 0.03 in each of the 6 off-diagonal cells.",
+   "WR2": "in every R_true row, MAP-pooled at the worst R_plan has lower regret than observed-only at R_plan = R_true."
+  },
+  "seen_before_filing": "fit diagnostics and Part C implied densities (no regret).",
+  "cuts": "none"
+ }
+}

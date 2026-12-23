@@ -1,0 +1,18 @@
+{
+ "M4": {
+  "timestamp": "2026-12-15 05:31 EST",
+  "written": "after the code-vs-spec audit (fresh Sonnet reader; fixes: npz arrays loaded once, survey-share jobs cached, a fixed-dose reproduction gate added), the 3-village fit pilot (projected 0.04 h -> full M4, not lite), the full NUTS fits for reps 0 and 1, and the 3-job scoring pilot at 2 workers. Before any score, coverage, tau_B or sigma_th value is seen. Note: the fit pilot was started before the audit returned (no scores involved).",
+  "spec": "ideas/spec-overnight-2026-12-15.md Run 3; code budget/m4.py",
+  "fit": "NUTS 4 chains x (1000 warmup + 1000), target_accept 0.9, per-pair likelihood over observed pairs (122,601 terms rep 0), 68 villages, 20% random surveys reps 0 and 1. Rep 0: 0 divergences, R-hat max 1.0023, ESS min 1378 (mu, beta, B, tau_B, sigma_th). Rep 1: 0 divergences, R-hat max 1.0006, ESS min 1689. 63 leapfrog steps per iteration; ~14 min wall each.",
+  "scoring": "(i) fixed doses exactly as survey-share's job at R = 1 (draws, seeds, candidates, 'mean' greedy), regret vs survey-share's oracle and L(empty) at budgets 5% and 10%, compared with survey-share's NUTS-pooled@20 on the same surveys and seeds; (ii) safety exactly as Run 1 (R 1.0, 1.2), compared with Run 1's M3-NUTS on matched (v, rep, R); 100 worlds from 100 thinned draws, worlds seed [v, rep, 13, 3]. Coverage: per draw, seen ties + hidden Bernoulli tie probabilities -> mean degree and kappa (no Poisson term), 80% interval vs truth, M4 and M3-NUTS alike.",
+  "gate": "scoring pilot (v14, v21, v60, rep 0): fixed-dose path given M3-NUTS draws reproduces survey-share's NUTS-pooled@20 order 3/3; L(empty) and survey equal survey-share 3/3. 143-296 s per job.",
+  "predictions": {
+   "H1": "fixed doses, 10% budget: |r(M4) - r(M3-NUTS)| <= 0.01 (paired mean, pooled over reps).",
+   "H2": "safety: unsafe share M4 < M3-NUTS by > 2 SE (paired, pooled over R and reps, village-clustered bootstrap).",
+   "H3": "80% coverage of kappa is higher under M4 than M3-NUTS (mean over jobs; no SE criterion).",
+   "H4": "tau_B posterior median in [0.2, 0.6] (each fitted rep). The method-of-moments comparison is reported descriptively from mixing-heterogeneity-2026-12-15.md (tau ~ 0.25-0.5)."
+  },
+  "seen_before_filing": "R-hat, ESS, divergences, leapfrog steps, timings, pilot gate booleans. Not seen: tau_B, sigma_th, coverage, regret, unsafe shares.",
+  "decisions": "coverage uses Bernoulli tie probabilities (M3/M4 likelihood) rather than run 3's Poisson lambda; H4 requires both reps."
+ }
+}

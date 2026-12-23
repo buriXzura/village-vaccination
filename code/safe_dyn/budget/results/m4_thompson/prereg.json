@@ -1,0 +1,11 @@
+{
+ "filed": "2026-12-22T11:31:15.274514",
+ "predictions": {
+  "T1": "No grid setting beats the base by more than 2 SE of held-out score, at either share",
+  "T2": "In the profile, the best fixed sigma_theta is 0.35 (the grid value nearest the learned one)",
+  "T3": "M4 (base) beats M3 on the same held-out pairs, both shares, reps summed",
+  "B1": "sigma_theta at 20% is lower under Thompson than under hub-first, both reps",
+  "B2": "At 20%, b10, Thompson has lower regret than M4 hub-first (mean > 0)",
+  "B3": "At 20%, b5, Thompson has higher regret than M4 hub-first (less exploitation)"
+ }
+}

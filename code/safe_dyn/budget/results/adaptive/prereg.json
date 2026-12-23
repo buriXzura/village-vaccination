@@ -1,0 +1,33 @@
+{
+ "AD": {
+  "timestamp": "2026-12-07",
+  "written": "after the fit gate and the 3-village pilot (v14, v21, v60, rep 0), before the full run. pilot.jsonl holds scores, but only gate checks (random-rule reproduction of survey-share seen sets and MAP-pooled/observed/blind orders at 10% and 20%, L(empty) recomputation) and seconds were printed; no score, plan comparison across rules or regret was opened.",
+  "spec": "ideas/spec-adaptive-survey-2026-12-07.md; code budget/adaptive.py, gate_ad.py, summ_ad.py",
+  "design": {
+   "start": "every (village, rep) starts from survey-share's random 5% (permutation [v, rep, 2031]).",
+   "rounds": "targets 7.5, 10, 12.5, 15, 17.5, 20%; each round adds b = ceil(t n - 1e-9) - current households; after each round one joint MAP fit over all 68 villages per rule.",
+   "rules": "random = next households of the permutation; hub-first = highest Ek under the current fit; plan-check = greedy (mean objective) on 100 current-fit worlds (seed [v, rep, 14, rule, round]), first b chosen households not yet interviewed, filled by hub-first if short; snowball = uniform among households named by interviewees as of the round start and not yet interviewed (seed [v, rep, 2036, round]), filled uniformly from all not-yet-interviewed households if short (same rng).",
+   "plan_check_greedy": "an early-stopped copy of common.greedy that stops once b non-interviewees are chosen; the order up to that point is identical to the full greedy.",
+   "checkpoints": "10% (worlds [v, rep, 13, 2]), 15% ([v, rep, 13, 15]), 20% ([v, rep, 13, 3]); arms MAP-pooled, observed-only, blind; budgets 5/10/15%, headline 10%. Oracle, L(empty), planning draws and scoring cascades reused from survey-share.",
+   "best_adaptive": "min over hub-first, plan-check, snowball of mean regret at the stated checkpoint (10% budget, MAP-pooled).",
+   "deviation_cold_start": "the spec warm-starts each round's fit from the previous round. Gate G1 failed with warm starts (max |diff| vs survey-share 1.4e-2 at 10%, 5.5e-2 at 20%; L-BFGS stops early). Reported to the thinking chat; per the spec's remedy all 48 fits (4 rules x 6 rounds x 2 reps) are refit from cold, so every rule uses the same fitting procedure as survey-share.",
+   "replicates": "68 villages x 2 reps = 136 jobs, R = 1.0, loss (a) 'mean'."
+  },
+  "gate": {
+   "G1": "cold fits match survey-share exactly (max |diff| 0.0 at r0/5%, 10%, 20%, both reps); warm-start refits would differ by 1.2e-2 to 1.7e-2. Random-rule reproduction over 3 pilot jobs: 0 mismatches in seen sets, MAP-pooled/observed/blind orders at 10 and 20%, and L(empty).",
+   "G2": "mean true degree of added interviewees / village mean, all villages, rep 0 | rep 1: random 1.004 | 1.028, hub-first 1.519 | 1.546, plan-check 1.385 | 1.412, snowball 1.154 | 1.155.",
+   "G3": "all 48 fits report success; nit 94-198; max gradient norm 3.97 (rep 0) / 4.00 (rep 1), max |grad| 2.67. Same stopping rule as survey-share's MAP, so disclosed, not acted on.",
+   "seconds": "rounds ~27 min wall per rep (plan-check selection 1000-3500 CPU-s per round). Pilot jobs 649/894/1448 s for n = 60/91/159, 0.33-0.48 of survey-share's time for the same jobs; projected ~34 CPU-h, ~4-5 h wall with 9 workers. No cuts needed."
+  },
+  "predictions": {
+   "A1": "at a 10% survey, r(hub-first) < r(random) and r(plan-check) < r(random).",
+   "A2": "advantage of the best adaptive rule over random is larger at 10% than at 20%.",
+   "A3": "at 10%, r(plan-check) <= r(hub-first).",
+   "A4": "headline: best adaptive rule at 15% has r <= r(random at 20%). 10% comparison reported either way, not predicted.",
+   "A5": "r(snowball) < r(random) at 10%, and r(snowball) > r(hub-first) at 10%.",
+   "A6": "(observed-only - MAP-pooled) regret gap at 10% is smaller under hub-first than under random."
+  },
+  "seen_before_filing": "fit diagnostics above (mu falls under hub-first and plan-check: rep 0 about -2.56 to -2.71 vs random about -2.5) and pilot seconds; no regret.",
+  "cuts": "none"
+ }
+}

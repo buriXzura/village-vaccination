@@ -1,0 +1,203 @@
+{
+ "n_jobs": 136,
+ "excluded": 0,
+ "verdicts": {
+  "S1": "SUPPORTED",
+  "S2": "SUPPORTED",
+  "S3": "SUPPORTED",
+  "S4": "SUPPORTED",
+  "S5": "NOT SUPPORTED"
+ }
+}
+
+== budget 5%: regret (SE)
+arm                      s=0%            s=5%           s=10%           s=20%           s=40%
+NUTS-pooled     0.419 (0.016)   0.328 (0.014)   0.268 (0.013)   0.174 (0.010)   0.076 (0.005)
+MAP-pooled      0.386 (0.017)   0.319 (0.016)   0.264 (0.012)   0.176 (0.011)   0.073 (0.005)
+NUTS-alone                  -   0.413 (0.016)   0.307 (0.013)   0.190 (0.010)   0.073 (0.005)
+MAP-alone                   -   0.397 (0.016)   0.304 (0.013)   0.194 (0.010)   0.070 (0.005)
+observed                    -   0.559 (0.012)   0.440 (0.012)   0.308 (0.012)   0.143 (0.008)
+blind                       -   0.553 (0.013)   0.433 (0.013)   0.298 (0.012)   0.144 (0.008)
+acq-survey                  -   0.485 (0.007)   0.479 (0.006)   0.484 (0.005)   0.481 (0.005)
+random          0.586 (0.005)   0.586 (0.005)   0.586 (0.005)   0.586 (0.005)   0.586 (0.005)
+acq-ask         0.483 (0.005)   0.483 (0.005)   0.483 (0.005)   0.483 (0.005)   0.483 (0.005)
+
+== budget 10%: regret (SE)
+arm                      s=0%            s=5%           s=10%           s=20%           s=40%
+NUTS-pooled     0.304 (0.012)   0.241 (0.010)   0.199 (0.008)   0.130 (0.007)   0.054 (0.003)
+MAP-pooled      0.289 (0.011)   0.244 (0.010)   0.197 (0.009)   0.127 (0.007)   0.054 (0.003)
+NUTS-alone                  -   0.318 (0.011)   0.232 (0.008)   0.130 (0.006)   0.051 (0.003)
+MAP-alone                   -   0.307 (0.011)   0.230 (0.008)   0.132 (0.006)   0.050 (0.003)
+observed                    -   0.424 (0.010)   0.435 (0.009)   0.283 (0.009)   0.122 (0.005)
+blind                       -   0.373 (0.010)   0.403 (0.011)   0.275 (0.009)   0.122 (0.005)
+acq-survey                  -   0.352 (0.006)   0.348 (0.005)   0.351 (0.004)   0.347 (0.003)
+random          0.460 (0.004)   0.460 (0.004)   0.460 (0.004)   0.460 (0.004)   0.460 (0.004)
+acq-ask         0.347 (0.003)   0.347 (0.003)   0.347 (0.003)   0.347 (0.003)   0.347 (0.003)
+
+== budget 15%: regret (SE)
+arm                      s=0%            s=5%           s=10%           s=20%           s=40%
+NUTS-pooled     0.236 (0.009)   0.188 (0.007)   0.155 (0.005)   0.102 (0.004)   0.045 (0.002)
+MAP-pooled      0.229 (0.008)   0.183 (0.007)   0.156 (0.007)   0.102 (0.004)   0.046 (0.002)
+NUTS-alone                  -   0.247 (0.008)   0.179 (0.006)   0.105 (0.004)   0.044 (0.002)
+MAP-alone                   -   0.235 (0.008)   0.175 (0.006)   0.107 (0.004)   0.044 (0.002)
+observed                    -   0.331 (0.008)   0.327 (0.007)   0.274 (0.008)   0.114 (0.004)
+blind                       -   0.289 (0.009)   0.282 (0.008)   0.234 (0.007)   0.104 (0.004)
+acq-survey                  -   0.265 (0.005)   0.262 (0.004)   0.258 (0.003)   0.257 (0.002)
+random          0.365 (0.003)   0.365 (0.003)   0.365 (0.003)   0.365 (0.003)   0.365 (0.003)
+acq-ask         0.256 (0.002)   0.256 (0.002)   0.256 (0.002)   0.256 (0.002)   0.256 (0.002)
+
+== differences at 10% (mean, SE)
+  s0|MAP-pooled-NUTS-pooled            -0.016 (0.007)
+  s0|acq-ask-NUTS-pooled               +0.043 (0.012)
+  s0|random-NUTS-pooled                +0.156 (0.012)
+  s5|observed-NUTS-pooled              +0.183 (0.013)
+  s5|NUTS-alone-NUTS-pooled            +0.078 (0.013)
+  s5|MAP-pooled-NUTS-pooled            +0.003 (0.005)
+  s5|MAP-alone-NUTS-alone              -0.012 (0.006)
+  s5|acq-ask-NUTS-pooled               +0.106 (0.010)
+  s5|acq-survey-NUTS-pooled            +0.111 (0.011)
+  s5|random-NUTS-pooled                +0.219 (0.011)
+  s5|blind-NUTS-pooled                 +0.132 (0.012)
+  s5|MAP-alone-MAP-pooled              +0.063 (0.014)
+  s10|observed-NUTS-pooled             +0.236 (0.011)
+  s10|NUTS-alone-NUTS-pooled           +0.034 (0.010)
+  s10|MAP-pooled-NUTS-pooled           -0.001 (0.004)
+  s10|MAP-alone-NUTS-alone             -0.003 (0.005)
+  s10|acq-ask-NUTS-pooled              +0.149 (0.008)
+  s10|acq-survey-NUTS-pooled           +0.149 (0.009)
+  s10|random-NUTS-pooled               +0.261 (0.009)
+  s10|blind-NUTS-pooled                +0.205 (0.012)
+  s10|MAP-alone-MAP-pooled             +0.033 (0.010)
+  s20|observed-NUTS-pooled             +0.153 (0.010)
+  s20|NUTS-alone-NUTS-pooled           -0.000 (0.006)
+  s20|MAP-pooled-NUTS-pooled           -0.004 (0.003)
+  s20|MAP-alone-NUTS-alone             +0.002 (0.004)
+  s20|acq-ask-NUTS-pooled              +0.217 (0.007)
+  s20|acq-survey-NUTS-pooled           +0.220 (0.007)
+  s20|random-NUTS-pooled               +0.330 (0.008)
+  s20|blind-NUTS-pooled                +0.144 (0.010)
+  s20|MAP-alone-MAP-pooled             +0.005 (0.005)
+  s40|observed-NUTS-pooled             +0.068 (0.006)
+  s40|NUTS-alone-NUTS-pooled           -0.004 (0.003)
+  s40|MAP-pooled-NUTS-pooled           -0.000 (0.002)
+  s40|MAP-alone-NUTS-alone             -0.000 (0.002)
+  s40|acq-ask-NUTS-pooled              +0.293 (0.004)
+  s40|acq-survey-NUTS-pooled           +0.293 (0.004)
+  s40|random-NUTS-pooled               +0.406 (0.006)
+  s40|blind-NUTS-pooled                +0.067 (0.005)
+  s40|MAP-alone-MAP-pooled             -0.004 (0.002)
+
+== predictions {
+ "S1": {
+  "per_s": {
+   "5": {
+    "obs": 0.4236160067188663,
+    "nuts": 0.2407209870292745
+   },
+   "10": {
+    "obs": 0.4347658110314067,
+    "nuts": 0.19863608343584016
+   },
+   "20": {
+    "obs": 0.28304124245618295,
+    "nuts": 0.13040939820220357
+   },
+   "40": {
+    "obs": 0.12241013750505914,
+    "nuts": 0.05441652745868566
+   }
+  },
+  "diff5": 0.18289501968959176,
+  "diff20": 0.15263184425397935,
+  "holds": true
+ },
+ "S2": {
+  "diff5": 0.07777609328810109,
+  "diff10": 0.03377786843946827,
+  "diff40": -0.003908133312833625,
+  "holds": true
+ },
+ "S3": {
+  "nuts": 0.3044288531753734,
+  "random": 0.45999143713910073,
+  "holds": true
+ },
+ "S4": {
+  "ask": {
+   "10": [
+    0.19863608343584016,
+    0.34716171033920085
+   ],
+   "20": [
+    0.13040939820220357,
+    0.34716171033920085
+   ]
+  },
+  "survey": {
+   "5": [
+    0.2407209870292745,
+    0.3516040540188271
+   ],
+   "10": [
+    0.19863608343584016,
+    0.3475013664230242
+   ],
+   "20": [
+    0.13040939820220357,
+    0.3506109700141722
+   ],
+   "40": [
+    0.05441652745868566,
+    0.34710015263101174
+   ]
+  },
+  "holds": true
+ },
+ "S5": {
+  "map_minus_nuts_s0": -0.01570305736222945,
+  "holds": false
+ }
+}
+
+== C1 non-interviewee share at 10%
+  s5|NUTS-pooled           0.927
+  s5|MAP-pooled            0.919
+  s5|NUTS-alone            0.959
+  s5|MAP-alone             0.942
+  s5|observed              0.490
+  s5|blind                 0.477
+  s5|acq-survey            0.958
+  s5|random                0.947
+  s5|acq-ask               0.943
+  s5|oracle                0.942
+  s10|NUTS-pooled          0.857
+  s10|MAP-pooled           0.845
+  s10|NUTS-alone           0.890
+  s10|MAP-alone            0.877
+  s10|observed             0.044
+  s10|blind                0.071
+  s10|acq-survey           0.909
+  s10|random               0.900
+  s10|acq-ask              0.893
+  s10|oracle               0.893
+  s20|NUTS-pooled          0.712
+  s20|MAP-pooled           0.720
+  s20|NUTS-alone           0.769
+  s20|MAP-alone            0.748
+  s20|observed             0.006
+  s20|blind                0.009
+  s20|acq-survey           0.795
+  s20|random               0.802
+  s20|acq-ask              0.791
+  s20|oracle               0.791
+  s40|NUTS-pooled          0.520
+  s40|MAP-pooled           0.516
+  s40|NUTS-alone           0.532
+  s40|MAP-alone            0.528
+  s40|observed             0.038
+  s40|blind                0.034
+  s40|acq-survey           0.594
+  s40|random               0.603
+  s40|acq-ask              0.589
+  s40|oracle               0.590
+acq-ask deg {'picks': 11.257235886050225, 'village': 9.286280696452085} acq-survey fallback {'5': 0.0, '10': 0.0, '20': 0.0, '40': 0.0}

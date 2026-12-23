@@ -1,0 +1,43 @@
+{
+ "filed": "2026-12-15T23:40:49 EST",
+ "spec": "ideas/spec-synthetic-ignorability-2026-12-15.md",
+ "predictions": {
+  "G1": "|sigma_hub - sigma_rand| < 0.10 in both replicates (posterior medians of sigma_th at the 20% checkpoint, round 6)",
+  "G2": "sigma_hub - sigma_rand >= 0.15 in at least one replicate",
+  "G3": "q05-q95 of all 4000 sigma_th draws at round 6 covers the realised global theta SD (0.357 s0, 0.345 s1), both rules, both replicates",
+  "G4": "Part B (if run): paired random - hub regret at 20%, b5 > 2 SE (village-clustered bootstrap over both replicates)",
+  "labels": "G1 and G2 exclusive; neither -> MIXED if some |gap| in [0.10, 0.15), or 'hub-first deflates' if some gap <= -0.10"
+ },
+ "truth": {
+  "sigma_star": 0.348,
+  "tau_star": 0.461,
+  "realised_theta_sd": [
+   0.357,
+   0.345
+  ],
+  "realised_Bdev_sd": [
+   0.455,
+   0.462
+  ],
+  "transitivity_real": 0.267,
+  "transitivity_syn": [
+   0.174,
+   0.187
+  ],
+  "triangles_mean_real": 473,
+  "triangles_mean_syn": [
+   401,
+   571
+  ]
+ },
+ "projection": "round-0 fits 23:25-23:35 at full concurrency (3 chains); 7 sequential hub-first fits at about 10-20 min -> Part A about 2.3 h (under 5 h, no shortcuts). Part B decided after Part A (total budget 8 h).",
+ "seen_before_filing": "synthetic sanity stats (degree, triangles, transitivity, realised theta / B SDs), the real-network gate, fit diagnostics of round 0. Not seen: any sigma_th / tau_B estimate, any score.",
+ "decisions": [
+  "replicate s uses survey rep = s (5% start and random permutation = real reps 0 / 1)",
+  "truth parameters from Run 3 rep 0 for both replicates",
+  "NUTS seeds 2000 + 100 s + 10 k + ri",
+  "G3 evaluated at round 6",
+  "raw triangle counts are not below real; transitivity is (disclosed)"
+ ],
+ "audit": "Sonnet fresh-reader audit: no truth leak, A from M4 likelihood, observed mechanism unchanged. Fixed: MIXED label logic, truth hash on resume, prereg guard in summary, Part B job order."
+}

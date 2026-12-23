@@ -1,0 +1,57 @@
+{
+ "filed": "2026-12-16T03:42:25 EST",
+ "spec": "ideas/spec-lookahead-2026-12-15.md",
+ "rule": "SUPPORTED if the stated paired difference > 2 SE; MIXED if positive but <= 2 SE; NOT SUPPORTED otherwise. Village-clustered bootstrap (vboot) over 136 village-reps. Regret = (L - oracle)/(L(empty) - oracle), dropped if denominator <= 0. Comparators: results/adaptive (M3-MAP-pooled) random and hub-first.",
+ "predictions": {
+  "L1": "hub-first - LA regret at 20%, b10 > 2 SE",
+  "L2": "random - LA regret at b10 > 2 SE at each of 10, 15, 20%. All three S -> SUPPORTED; any NOT SUPPORTED -> NOT SUPPORTED; else MIXED",
+  "L3": "hub-first - LA regret at 10%, b5 > 2 SE",
+  "L4": "report only: overlap of LA interviewed set with hub-first at 20%; share of picks with expected tie into P0 (mean ties, share >= 0.5, share > 0); mean eta and ESS; mean value of picks vs non-picks; share of zero-value candidates and picks"
+ },
+ "config": {
+  "S": 50,
+  "J": 5,
+  "CMAX": 12,
+  "NLA": 1000,
+  "TOPSWAP": 40,
+  "PASSES": 2,
+  "ESS_MIN": 10,
+  "NTOP": 10,
+  "NSD": 5,
+  "NP0": 5
+ },
+ "cuts": {
+  "applied": [
+   "J 10 -> 5",
+   "|C| 20 -> 12"
+  ],
+  "not_applied": [
+   "W 50 -> 30",
+   "rep 0 only"
+  ],
+  "reason": "cuts 1-2 applied on the first (contended, full-settings) pilot: 37 h at 8 workers. Uncontended re-pilot with cuts 1-2 at 8 workers: 22 / 54 / 117 s per village-round at n = 60 / 91 / 159 (exponent 1.68) -> selection about 6.2 CPU-h per rep, 1.6 h wall for both reps at 8 workers; plus per-round MAP + M3-NUTS (about 1 min each, 7 per rep) and checkpoint jobs about 3.3 h -> about 5.5 h total, under 10 h, so cuts 3-4 are not needed."
+ },
+ "pilots": {
+  "contended_full": "results/lookahead/pilot_contended_full.json (541 / 1234 / 2764 s; ran alongside synthetic NUTS chains)",
+  "uncontended_cut": "results/lookahead/pilot.json (gates batch=loop, batch_greedy=greedy, with_row=rebuild all true; eta_min 1.0 / 0.925 / 1.0)"
+ },
+ "gates": [
+  "hub-first mode reproduces results/adaptive picks 408/408 village-rounds rep 0 and r0 MAP mu (-2.5730)",
+  "hub-first mode reproduces results/adaptive checkpoint orders, scores and empty for villages 14, 21, 60",
+  "pilot evaluator gates all true"
+ ],
+ "decisions": [
+  "NUTS seed 3000 + 100 rep + k, thinned to S = 50 draws; Laplace fallback not needed so far",
+  "worlds rng [v, rep, 2112, k]; cascade draws [v, rep, 2110, k]; imagined-world choice [v, rep, 2111, k]",
+  "picks = top b by (value, Ek)",
+  "reps 0 and 1 run in parallel, 4 workers each"
+ ],
+ "audit_disclosures": [
+  "world j self-weighting in the importance weights",
+  "value is optimistic (max over swaps, >= 0), many zero values possible",
+  "p from true kappa (same convention as adaptive)",
+  "swap pool not restricted to ncand / un-interviewed",
+  "ties >= 0.5 threshold is ours"
+ ],
+ "seen_before_filing": "pilot timings, eta, gate booleans, hub-gate scores (hub-first only, reproduce results/adaptive). Not seen: any lookahead score or regret."
+}

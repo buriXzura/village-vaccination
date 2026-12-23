@@ -1,0 +1,13 @@
+{
+ "GC": {
+  "timestamp": "2026-12-08T15:04",
+  "written": "by the thinking chat after the spec and code, while the 9-job pilot was running and before any regret for any arm was computed. Seen before filing: kappa(model worlds)/kappa(A) median 0.908, degree-SD ratio 0.81 (fits only, all 68 villages, rep 0, 10% survey).",
+  "spec": "ideas/spec-greedy-check-2026-12-08.md; code budget/greedy_check.py",
+  "predictions": {
+   "GC1": "r(G-draws) - r(G0) <= -0.010 at the 10% budget",
+   "GC2": "|r(G-worlds) - r(G-draws)| <= 0.005",
+   "GC3": "r(G-kappa) - r(G0) <= -0.010",
+   "GC4": "best of G-draws, G-worlds, G-kappa: r - r(Ek-rank) <= +0.005"
+  }
+ }
+}

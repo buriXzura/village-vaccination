@@ -1,0 +1,21 @@
+{
+ "filed": "2026-12-15T20:27:24 EST",
+ "spec": "ideas/spec-m4-adaptive-2026-12-15.md",
+ "predictions": {
+  "A1": "hub-first, 20% checkpoint, b10: r(M3-MAP adaptive hub-first) - r(M4-NUTS adaptive hub-first) > 2 SE (village-clustered bootstrap)",
+  "A2": "20%, b10: paired mean of [(r_random - r_hub)_M4 - (r_random - r_hub)_M3] >= 0",
+  "A3": "10%, b5: paired mean of [(r_M3 - r_M4)_hub-first - (r_M3 - r_M4)_random] >= 0; M3 = M3-MAP-pooled adaptive (results/adaptive), whose random 10% cell is survey-share's one-shot 10% MAP-pooled plan; M4 random 10% = this run's random cell, which reproduces m4_fill's M4-NUTS 10% plan (pilot gate). SE reported.",
+  "A4": "report only: interviewed-set overlap at 20% (M4 vs M3 hub-first; all, and rounds 1-6 only); share of the b10 plan's households that were interviewed, M4 vs M3 hub-first at 20%"
+ },
+ "regret": "(L - oracle) / (L(empty) - oracle), survey-share's oracle and L(empty); rows with denominator <= 0 dropped; b5 = Ks[0], b10 = Ks[1]; b15 computed, not preregistered",
+ "projection": "pilot: 8 jobs at 8 workers, 326-606 s each (mean about 450 s) -> about 136 x 450 / 8 s = 2.1 h wall",
+ "fits": "14 new NUTS fits (hub-first rounds 1-6 and random round 4, per rep), m4.py full settings, seeds 1000 + 100 rep + 10 k + ri; 18:03-20:16, about 13-27 min each; all 0 divergences, R-hat <= 1.007, ESS >= 896. Reused (gate passed in all 68 villages, both reps): m4_fill fit_s5 (round 0, both rules), fit_s10 (random round 2), Run 3 fit_full (random round 6).",
+ "seen_before_filing": "fit diagnostics (divergences, R-hat, ESS, leapfrog steps, seconds), gate booleans (chain reuse gates, pilot job gates), pilot seconds. Not seen: tau_B / sigma_th of new fits, any interviewed set's content beyond gate equality, any score.",
+ "decisions": [
+  "hub-first score = m4_worlds Ek: observed degree + mean over the M = 100 thinned NUTS draws of hidden expected degree (posterior mean over thinned draws, not all 4000)",
+  "reuse gate is all-or-nothing across 68 villages per (rule, rep, round), checked against survey-share's recorded seen lists",
+  "new fits use different NUTS seeds from the reused fits",
+  "A3's M3 comparator is MAP-pooled adaptive (the spec's comparator), not M3-NUTS"
+ ],
+ "audit": "fresh-reader audit (Sonnet) found no bugs; fixed: seen-length asserts, resume only from finished fit json with matching n_seen, 5% gate checked against survey-share's recorded lists, loud summary on gate failures; accepted: items listed in decisions"
+}

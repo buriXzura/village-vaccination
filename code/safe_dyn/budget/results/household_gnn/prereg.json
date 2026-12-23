@@ -1,0 +1,31 @@
+{
+ "GNN": {
+  "timestamp": "2026-12-13 06:00 EST",
+  "written": "after the fit stage, Amendment 2 continuation, Amendment 3 tight refits (grid + test, then plan + test at the two changed s_w), the fresh-reader Sonnet audits, and the 18-job pilot (9 largest villages x reps 0-1, 3 workers, scores closed), before the full run. Prediction text unchanged from the spec.",
+  "spec": "ideas/spec-household-gnn-2026-12-11.md incl. Amendments 1-3; code budget/household_gnn.py",
+  "design": {
+   "models": "gnn2: two GraphSAGE-mean layers (16 tanh units) + scalar head -> sociability s_i; gnn0: same without neighbour weights (2-layer MLP on node features). Decoder log lambda = alpha_v + s_i + s_j + B[c_i, c_j], Bernoulli(1 - exp(-lambda)). Priors alpha ~ N(mu, 1), mu ~ N(0, 1), free B ~ N(0, 1), network weights ~ N(0, s_w^2), s_w in {0.3, 1, 3}. MAP by L-BFGS-B, best of 3 inits by training objective, maxiter = maxfun = 50000.",
+   "features": "household attributes (leader, educ, rooms, caste one-hot 5), interviewed flag, log1p observed degree, log1p scaled count; graph features standardised with real-survey mean/sd per cell.",
+   "training": "re-survey episodes: drop 30% of the base survey, targets = pairs with neither endpoint kept and at least one dropped; 20 episodes per (village, cell).",
+   "nested_pipelines": "grid on episodes from S minus D_val [v,rep,2072], scored on D_val targets; plan at chosen s_w on episodes from all of S; test at chosen s_w on episodes from S' = S minus D_test [v,rep,2073], scored on D_test targets; m3 / m3_theta refit on S' at household_nn's sigma.",
+   "tolerance": "Amendment 3: every GNN fit at ftol 1e-13, gtol 1e-6 (rule fired: default vs tight dosed sets differed in 154/162 pilot (village, cell, K)); planning arms use the tight plan weights.",
+   "arms": "gnn2, gnn0 (Ek-rank, stable sort); m3, m3_theta, scaled, observed reused from household_nn (recomputed and gated); oracle, L(empty), random reused. Shares 5/10/20%, reps 0-1, budgets 5/10/15%, R = 1, NSCORE 5000."
+  },
+  "gate": {
+   "gradcheck": "max rel err 1.7e-9 (gnn2), 4.6e-9 (gnn0): PASS.",
+   "G3": "Stage 1: 78/230 capped at maxfun 15000 (Amendment 2). Continuation: 3 capped again. Amendment 3 tight stage: 144 fits, pass-through exact on all 144; 27 capped once and were continued once, 7 capped again (all grid, gnn2, s5, s_w 1.0/3.0) -> unresolved. Plan/test refit at changed s_w: 12 fits, all converged. Plan s5_r0 gnn2 init2 tight capped (Amendment 2), unused (486 nats above chosen init), not rerun.",
+   "determinism": "cold re-run of a converged stage-1 fit reproduced objective and iteration count exactly.",
+   "pilot": "18 jobs: 0 failures across G1, mask_planning, n/K/p, L(empty), oracle, random scores, reused-arm orders and scores (m3, m3_theta, scaled, observed). 16-20 s per job at 3 workers; 242 s wall; projected ~30 min wall for 136 jobs.",
+   "chosen_s_w": "0.3 in all (cell, arch) except s20_r0 gnn2 = 1.0 and s20_r1 gnn0 = 1.0 (changed from the default-tolerance choice by the tight grid); s5_r0 and s5_r1 gnn2 = 0.3 PROVISIONAL (unresolved grid points at s_w 1.0 and 3.0)."
+  },
+  "predictions": {
+   "GN1": "at s = 10%, gnn2 - m3_theta regret is within +-0.01 (point estimate; b = 10%).",
+   "GN2": "at s = 10%, gnn2 - gnn0 is within +-0.01.",
+   "GN3": "gnn2 < scaled at s = 10% (paired diff > 2 SE).",
+   "GN4": "the re-survey test log-likelihood is higher for gnn2 than for m3 in all 6 cells.",
+   "GN5": "the mean corr(Ek, true degree) of gnn2 and m3_theta differs by less than 0.02 at every share."
+  },
+  "seen_before_filing": "chosen s_w and its changes; fit success, iterations, gradient norms and objectives; default-vs-tight dosed-set differences on the 9 pilot villages (orders only); pilot gate booleans and seconds. Four validation log-likelihoods of capped (degenerate) weights at the unresolved s5 gnn2 grid points (s_w 1.0, 3.0), printed by the merge check: between -1.8e9 and -5e16. No converged validation or test log-likelihood, regret or Ek-degree correlation was opened.",
+  "cuts": "none; hard cutoff 2026-12-14 12:00 (Amendment 3)."
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "n_jobs": 136,
+ "verdicts": {
+  "AB1": "NOT SUPPORTED",
+  "AB2": "SUPPORTED",
+  "AB3": "SUPPORTED",
+  "AB4": "SUPPORTED",
+  "AB5": "NOT SUPPORTED",
+  "WR1": "SUPPORTED",
+  "WR2": "SUPPORTED"
+ }
+}
+
+== Part A, budget 5%: regret (SE) at 0 / 10 / 20% surveys
+   full             0.386 (0.017)   0.264 (0.012)   0.176 (0.011)
+   Ek-rank          0.379 (0.018)   0.234 (0.013)   0.158 (0.011)
+   no-caste         0.392 (0.015)   0.252 (0.012)   0.171 (0.011)
+   no-features      0.568 (0.012)   0.342 (0.013)   0.214 (0.012)
+   density-only     0.598 (0.011)   0.328 (0.013)   0.217 (0.011)
+   observed                     -   0.440 (0.012)   0.308 (0.012)
+   alone                        -   0.304 (0.013)   0.194 (0.010)
+
+== Part A, budget 10%: regret (SE) at 0 / 10 / 20% surveys
+   full             0.289 (0.011)   0.197 (0.009)   0.127 (0.007)
+   Ek-rank          0.287 (0.012)   0.175 (0.007)   0.121 (0.007)
+   no-caste         0.282 (0.010)   0.184 (0.007)   0.124 (0.006)
+   no-features      0.454 (0.011)   0.261 (0.009)   0.166 (0.007)
+   density-only     0.465 (0.012)   0.253 (0.009)   0.165 (0.007)
+   observed                     -   0.435 (0.009)   0.283 (0.009)
+   alone                        -   0.230 (0.008)   0.132 (0.006)
+
+== Part A, budget 15%: regret (SE) at 0 / 10 / 20% surveys
+   full             0.229 (0.008)   0.156 (0.007)   0.102 (0.004)
+   Ek-rank          0.234 (0.010)   0.139 (0.006)   0.099 (0.005)
+   no-caste         0.219 (0.007)   0.146 (0.005)   0.100 (0.004)
+   no-features      0.379 (0.010)   0.205 (0.007)   0.130 (0.005)
+   density-only     0.389 (0.011)   0.197 (0.007)   0.131 (0.005)
+   observed                     -   0.327 (0.007)   0.274 (0.008)
+   alone                        -   0.175 (0.006)   0.107 (0.004)
+
+== Part A differences, 10% budget
+  0|Ek-rank-full               -0.002 (0.008)
+  0|no-caste-full              -0.007 (0.010)
+  0|no-features-full           +0.166 (0.014)
+  0|density-only-full          +0.176 (0.015)
+  10|Ek-rank-full              -0.023 (0.006)
+  10|no-caste-full             -0.014 (0.008)
+  10|no-features-full          +0.064 (0.009)
+  10|density-only-full         +0.056 (0.010)
+  10|observed-full             +0.237 (0.011)
+  10|alone-full                +0.033 (0.010)
+  20|Ek-rank-full              -0.006 (0.004)
+  20|no-caste-full             -0.003 (0.005)
+  20|no-features-full          +0.039 (0.007)
+  20|density-only-full         +0.039 (0.008)
+  20|observed-full             +0.156 (0.010)
+  20|alone-full                +0.005 (0.005)
+  10|observed-density-only     +0.182 (0.010)
+
+== Part B, budget 5%: rows R_true, columns R_plan 0.8 / 1.0 / 1.5
+  MAP-pooled
+    true 0.8    0.274 (0.013)   0.257 (0.012)   0.236 (0.013)
+    true 1.0    0.282 (0.013)   0.264 (0.012)   0.243 (0.014)
+    true 1.5    0.312 (0.013)   0.294 (0.012)   0.271 (0.014)
+  observed
+    true 0.8    0.429 (0.012)   0.426 (0.012)   0.422 (0.012)
+    true 1.0    0.444 (0.013)   0.440 (0.012)   0.436 (0.012)
+    true 1.5    0.474 (0.012)   0.470 (0.012)   0.466 (0.012)
+
+== Part B, budget 10%: rows R_true, columns R_plan 0.8 / 1.0 / 1.5
+  MAP-pooled
+    true 0.8    0.211 (0.009)   0.196 (0.009)   0.188 (0.008)
+    true 1.0    0.213 (0.009)   0.197 (0.009)   0.190 (0.008)
+    true 1.5    0.240 (0.010)   0.224 (0.009)   0.216 (0.009)
+  observed
+    true 0.8    0.413 (0.009)   0.424 (0.009)   0.430 (0.010)
+    true 1.0    0.424 (0.010)   0.435 (0.009)   0.441 (0.010)
+    true 1.5    0.463 (0.010)   0.474 (0.010)   0.481 (0.010)
+
+== Part B, budget 15%: rows R_true, columns R_plan 0.8 / 1.0 / 1.5
+  MAP-pooled
+    true 0.8    0.168 (0.007)   0.158 (0.007)   0.152 (0.006)
+    true 1.0    0.166 (0.007)   0.156 (0.007)   0.149 (0.006)
+    true 1.5    0.180 (0.008)   0.170 (0.007)   0.163 (0.007)
+  observed
+    true 0.8    0.322 (0.007)   0.324 (0.007)   0.327 (0.007)
+    true 1.0    0.324 (0.007)   0.327 (0.007)   0.330 (0.007)
+    true 1.5    0.354 (0.007)   0.357 (0.007)   0.360 (0.007)
+
+== Part B differences, 10% budget
+  MAP|plan1.0|true0.8-matched  -0.015 (0.005)
+  MAP|plan1.5|true0.8-matched  -0.023 (0.007)
+  MAP|plan0.8|true1.0-matched  +0.016 (0.005)
+  MAP|plan1.5|true1.0-matched  -0.007 (0.005)
+  MAP|plan0.8|true1.5-matched  +0.024 (0.007)
+  MAP|plan1.0|true1.5-matched  +0.008 (0.006)
+  obs-matched|true0.8          +0.413 (0.009)
+  obs-matched|true1.0          +0.435 (0.009)
+  obs-matched|true1.5          +0.481 (0.010)
+
+== predictions {
+ "AB1": {
+  "10": {
+   "mean": -0.013598729423845721,
+   "se": 0.007773292929356825,
+   "n": 136
+  },
+  "20": {
+   "mean": -0.0028233579878603043,
+   "se": 0.005081952505724095,
+   "n": 136
+  },
+  "holds": false
+ },
+ "AB2": {
+  "0": {
+   "mean": 0.16558248032032316,
+   "se": 0.014018167139420981,
+   "n": 136
+  },
+  "10": {
+   "mean": 0.06384641507174559,
+   "se": 0.008633305555461606,
+   "n": 136
+  },
+  "holds": true
+ },
+ "AB3": {
+  "full": 0.19728380942149823,
+  "density_only": 0.2532003379986594,
+  "observed": 0.4347658110314067,
+  "holds": true
+ },
+ "AB4": {
+  "diff": {
+   "mean": 0.03260991287586828,
+   "se": 0.010242979471282072,
+   "n": 136
+  },
+  "note": "MAP-alone reused from survey-share jobs.jsonl",
+  "holds": true
+ },
+ "AB5": {
+  "10": {
+   "mean": -0.022544053233598194,
+   "se": 0.005965808851445265,
+   "n": 136
+  },
+  "20": {
+   "mean": -0.005847015831197021,
+   "se": 0.003882900324250134,
+   "n": 136
+  },
+  "holds": false
+ },
+ "WR1": {
+  "cells": {
+   "MAP|plan1.0|true0.8-matched": {
+    "mean": -0.0151425816143908,
+    "se": 0.004986880551094663,
+    "n": 136
+   },
+   "MAP|plan1.5|true0.8-matched": {
+    "mean": -0.022561826765007592,
+    "se": 0.006548663297039431,
+    "n": 136
+   },
+   "MAP|plan0.8|true1.0-matched": {
+    "mean": 0.01582992762595259,
+    "se": 0.00510022068301806,
+    "n": 136
+   },
+   "MAP|plan1.5|true1.0-matched": {
+    "mean": -0.00736635918692195,
+    "se": 0.005473083754291221,
+    "n": 136
+   },
+   "MAP|plan0.8|true1.5-matched": {
+    "mean": 0.024468522376926944,
+    "se": 0.006859934501447011,
+    "n": 136
+   },
+   "MAP|plan1.0|true1.5-matched": {
+    "mean": 0.007828885207956793,
+    "se": 0.005636687357614274,
+    "n": 136
+   }
+  },
+  "max": 0.024468522376926944,
+  "holds": true
+ },
+ "WR2": {
+  "0.8": {
+   "worst_MAP": 0.21084472405774032,
+   "observed_matched": 0.413323512674382
+  },
+  "1.0": {
+   "worst_MAP": 0.21311373704745082,
+   "observed_matched": 0.4347658110314067
+  },
+  "1.5": {
+   "worst_MAP": 0.24024256349992926,
+   "observed_matched": 0.4811103900942366
+  },
+  "holds": true
+ }
+}
+
+== descriptive (10% budget): dosed degree / village mean, overlap with oracle picks
+  0|full                 deg 1.315  overlap 0.255
+  0|Ek-rank              deg 1.328  overlap 0.246
+  0|no-caste             deg 1.317  overlap 0.261
+  0|no-features          deg 1.038  overlap 0.124
+  0|density-only         deg 1.020  overlap 0.120
+  10|full                deg 1.498  overlap 0.351
+  10|Ek-rank             deg 1.577  overlap 0.391
+  10|no-caste            deg 1.520  overlap 0.373
+  10|no-features         deg 1.386  overlap 0.292
+  10|density-only        deg 1.406  overlap 0.297
+  10|observed            deg 1.050  overlap 0.115
+  10|alone               deg 1.432  overlap 0.324
+  20|full                deg 1.642  overlap 0.439
+  20|Ek-rank             deg 1.708  overlap 0.474
+  20|no-caste            deg 1.650  overlap 0.451
+  20|no-features         deg 1.566  overlap 0.398
+  20|density-only        deg 1.568  overlap 0.401
+  20|observed            deg 1.330  overlap 0.213
+  20|alone               deg 1.626  overlap 0.436
+  oracle                 deg 1.932
+
+== Part D {
+ "round": {
+  "mean": 0.13254602605204416,
+  "se": 0.006623868598241524,
+  "n": 68
+ },
+ "ceil_rep0": {
+  "mean": 0.1257976735326027,
+  "se": 0.006676131762170918,
+  "n": 68
+ },
+ "diff": {
+  "mean": 0.006748352519441462,
+  "se": 0.004424297726069508,
+  "n": 68
+ },
+ "n_villages_round_ne_ceil": 22
+}

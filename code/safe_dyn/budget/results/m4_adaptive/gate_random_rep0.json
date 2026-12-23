@@ -1,0 +1,19 @@
+{
+ "rule": "random",
+ "rep": 0,
+ "reuse": {
+  "0": true,
+  "2": true,
+  "6": true
+ },
+ "mismatch": {
+  "0": [],
+  "2": [],
+  "6": []
+ },
+ "reuse_file_exists": {
+  "0": true,
+  "2": true,
+  "6": true
+ }
+}

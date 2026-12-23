@@ -1,0 +1,29 @@
+{
+ "AC": {
+  "timestamp": "2026-12-08 10:09 EST",
+  "status": "EXPLORATORY: predictions were written by the thinking chat after the adaptive-survey results were known (random's 0.156 gap is from that file).",
+  "written": "after the controls fits (both reps) and the 9-village pilot (rep 0), before the full run. pilot.jsonl holds scores, but only gate checks and seconds were printed; no control-rule score or regret was opened.",
+  "spec": "ideas/spec-adaptive-controls-2026-12-08.md; code budget/adaptive_controls.py",
+  "design": {
+   "rules": "hub-one-shot = start 5% random (survey-share permutation [v, rep, 2031]), then households ranked by Ek under the r0 fit, taken in one shot up to 20%; most-named = ranked by times named by the 5% start, ties by permutation position; true-degree = ranked by true degree (oracle information, ceiling), ties by permutation position.",
+   "fits": "one cold joint MAP fit (fit_map_g) per rule at 10% and 20%, per rep; 12 fits.",
+   "arms": "MAP-pooled (worlds [v, rep, 13, 2] at 10%, [v, rep, 13, 3] at 20%), observed-only, blind; budgets 5/10/15%, headline 10%.",
+   "reused": "random and adaptive hub-first rows, oracle, L(empty), planning and scoring draws from results/adaptive/jobs.jsonl.",
+   "replicates": "68 villages x 2 reps = 136 jobs, R = 1.0."
+  },
+  "gate": {
+   "oneshot_round1": "one-shot's round-1 additions equal adaptive hub-first's round-1 additions in 68/68 villages, both reps.",
+   "fits": "all 12 fits success; nit 118-175; max gradient norm 5.04 (true-degree 20%, rep 0), next 2.46; same stopping rule as all earlier MAP fits, disclosed, not acted on.",
+   "reproduction": "9 pilot jobs: adaptive hub-first MAP-pooled 10% order and scores recomputed from its saved fit: 0 mismatches; L(empty) equal: 0 mismatches.",
+   "seconds": "pilot jobs 522-1087 s without verification, 0.34 of adaptive's time for the same jobs; projected 28.7 CPU-h, 3.2 h wall at 9 workers. No cuts."
+  },
+  "predictions": {
+   "C1": "|r(hub-first one-shot) - r(hub-first adaptive)| <= 0.010 at 20% (10% budget, MAP-pooled).",
+   "C2": "at 20%, r(hub-first adaptive) < r(most-named) < r(random).",
+   "C3": "r(true-degree) <= r(hub-first adaptive) at 10% and 20%.",
+   "C4": "under most-named at 20%, the gap (observed-only - MAP-pooled) is smaller than under random (0.156)."
+  },
+  "seen_before_filing": "fit diagnostics (mu, alpha sd, grad norms), pilot seconds and gate booleans; all adaptive-survey results (published). No control-rule regret.",
+  "cuts": "none"
+ }
+}

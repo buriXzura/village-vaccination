@@ -1,0 +1,57 @@
+{
+ "share": 0.2,
+ "rep": 0,
+ "scored": false,
+ "starts": [
+  {
+   "start": "nuts_means",
+   "fun_start": 32674.498788241282,
+   "fun": NaN,
+   "success": false,
+   "nit": 97,
+   "message": "ABNORMAL: ",
+   "sec": 1.6,
+   "tau_B": 0.0442408967097307,
+   "sigma_th": 1.0117083156203719e-08,
+   "theta_sd": 6.578867907617424e-09,
+   "Bv_free_sd": 0.6962792806962154
+  },
+  {
+   "start": "noncentred_map",
+   "fun_start": 50824.7951263343,
+   "fun": NaN,
+   "success": false,
+   "nit": 195,
+   "message": "ABNORMAL: ",
+   "sec": 1.2,
+   "tau_B": 9.030216304034868e-09,
+   "sigma_th": 1.2543739294156495,
+   "theta_sd": 1.0591879772452812,
+   "Bv_free_sd": 0.7011663299739989
+  },
+  {
+   "start": "default",
+   "fun_start": 39417.47558701947,
+   "fun": NaN,
+   "success": false,
+   "nit": 56,
+   "message": "ABNORMAL: ",
+   "sec": 0.5,
+   "tau_B": 0.03781292775620014,
+   "sigma_th": 1.161321523275801e-08,
+   "theta_sd": 9.318423192012968e-09,
+   "Bv_free_sd": 0.03809323651017918
+  }
+ ],
+ "noncentred_map": {
+  "tau_B": 2.8656990234526516,
+  "sigma_th": 7.337002675841909,
+  "theta_sd": 1.3287012935876605,
+  "Bv_free_sd": 0.8882320624579519,
+  "fun_noncentred_coords": 36756.866077962564
+ },
+ "nuts_median": {
+  "tau_B": 0.46085153962729863,
+  "sigma_th": 0.34824229964520925
+ }
+}

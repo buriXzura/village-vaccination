@@ -1,0 +1,34 @@
+{
+ "timestamp": "2026-12-02T00:14",
+ "written": "after the gate (results/budget_M3/gate.json, timing.json) and before any planner output was saved or seen. Two timing jobs (v21 and v60, rep 0, R = 1.2) ran the full planner; only their wall times were printed and kept, and their scores were discarded unseen.",
+ "spec": "ideas/spec-budget-M3-2026-12-01.md; code m3.py, run_budget.py, gate_m3.py",
+ "definitions": {
+  "jobs": "68 villages (n >= 60) x 3 replicates (C-rand seeds [v, rep, 2027]) x R in {1.0, 1.2}.",
+  "fits": "one joint fit per replicate: MAP (L-BFGS on the joint log posterior), VI (mean-field Gaussian AutoNormal, Adam 0.01, 20000 steps), NUTS (4 chains x 1000 after 1000 warm-up; 100 draws thinned evenly).",
+  "worlds": "M = 100; seen pairs fixed; hidden pairs Bernoulli(1 - exp(-lambda)); world seed [v, rep, 13] shared by the model arms; VI draws seed [v, rep, 14, arm].",
+  "planner": "greedy nested sets to k_max = ceil(0.15 n), candidates top max(40, 2 k_max) by mean degree (posterior expected for model arms, true for oracle, observed for observed-only). Planning draws: model arms and observed-only 1000 [v, rep, 10R, 1]; oracle 2000 [v, rep, 10R, 3]. Seeds per cascade max(2, round(0.03 n)), uniform over all households. Objectives 'mean' and 'bad', each its own greedy run.",
+  "scoring": "true A, 5000 cascades [v, rep, 10R, 2] shared by all arms in a job; L(empty) scored too; budgets K = ceil(b n), b in {0.05, 0.10, 0.15}.",
+  "regret": "r = (L(arm) - L(oracle)) / (L(empty) - L(oracle)) at the same K, the same loss, and the plan from the greedy run with that loss's objective; the raw difference is reported too. A job where L(empty) - L(oracle) <= 0 is excluded from r and counted. SEs: village-clustered bootstrap (2000); a 95% CI is mean +- 1.96 SE."
+ },
+ "prediction": {
+  "B1": "at b = 0.10, loss (a) (expected number infected, 'mean' plans): mean |r_NUTS - r_MAP| <= 0.05 and mean |r_NUTS - r_VI| <= 0.05, under each R (the absolute difference is taken per job, then averaged).",
+  "B2": "at b = 0.10, loss (a): mean r_NUTS > 0 with the 95% CI excluding 0, under each R.",
+  "B3": "at b = 0.10, loss (a): mean r_NUTS < mean r_observed, under each R.",
+  "descriptive": "everything for loss (b), and whether P(bad) saturates near 1 for all arms at R = 1.2; r by budget; r by village size and by the posterior sd of alpha_v (NUTS)."
+ },
+ "gate_notes": "MAP mu = -2.58 vs adapt_check -2.32 (adapt_check used 75 villages and other survey draws); beta signs match; B signs match except ST-other, General-other and other-other, where adapt_check's values are within +-0.1 of 0 and the posterior sd is about 0.34. NUTS R-hat <= 1.007 (reps 0-2), 0 divergences; ESS of the 100 kept alpha_v draws min 43, median 100. VI sds are 0.45-0.57 of NUTS's for beta and 0.30 for other-other. Loss (a) strictly decreasing along the oracle's nested sets in 3 villages.",
+ "notes": "Theory-chat numerical predictions may be added before the planner output is seen, each with its own timestamp.",
+ "addendum_2026-12-02": {
+  "timestamp": "2026-12-02T12:27",
+  "source": "ideas/spec-budget-M3-addendum-2026-12-02.md (thinking chat, approved by the user; theory: theory-M3-two-losses-2026-12-02.md, Theorem E)",
+  "written": "while the full run was going (401 of 408 jobs written). No planner output had been opened: jobs.jsonl was read only for the field n (to estimate progress); jobs.log prints only village, rep, R, n and wall time; summ_budget.py has not been run; no score, plan or regret has been seen by the coding chat.",
+  "mapping": "'Gibbs' in the addendum is the full-posterior arm, which in M3 is NUTS; C1-C4 are also reported for MAP and VI as descriptive.",
+  "saved_vs_recomputed": "Saved per job: plans (orders) for every arm and objective, scores at each K, L(empty) and P(bad | empty). Not saved: zeta_bar and the posterior hidden-degree means. Both are recomputed deterministically after the run from the same seeds (score cascades [v, rep, 10R, 2]; the survey [v, rep, 2027]; fits_rep*.npz; VI draws [v, rep, 14, arm]), so no planner job is re-run.",
+  "C1": "share of each plan that is non-interviewees, per arm and loss, at 5/10/15%. Prediction (NUTS, loss (a), 10%): mean share > 0 with the 95% CI excluding 0, and the share at 15% > the share at 5%.",
+  "C2": "no cascades. g = top_K(D) - sum of true D over the top K by S_hat (D_i observed for interviewees; O_i + E_post[hidden degree] for others; one merged list), K = ceil(0.10 n). Bound = K(sqrt(2 v ln N) + ln N / 3) + K m_max (sigma_alpha + sigma_glob sqrt(2 ln 2T)), v = m_max = the largest posterior hidden-degree mean, N = the number of non-interviewees, sigma_alpha = the posterior sd of alpha_v, sigma_glob = the largest posterior sd among beta and B, T = the number of types. Prediction: mean g <= mean bound (approximate; E4 holds up to a constant; both reported).",
+  "C3": "attribute-blind arm: top K of one merged list (D_i for interviewees, O_i for others), scored on the true A with the same 5000 cascades at 5/10/15% and both R; run after the main run. Prediction (NUTS greedy, loss (a), 10%): mean r_NUTS <= mean r_blind under each R. Descriptive: whether r_blind - r_NUTS is larger at 15% than at 5%.",
+  "C4": "Jaccard between the 10% sets of the 'mean' and 'bad' greedy runs, per arm and job; Gap_a / Gap_b vs 2 zeta_bar n, where zeta_bar = the mean size / n of true-A empty-plan cascades of size > 0.25 n. Prediction (NUTS): mean Jaccard >= 0.6 at 10%. Descriptive: the ratio vs 2 zeta_bar n, and both gaps at R = 1.0 vs 1.2.",
+  "SEs": "village-clustered bootstrap (2000), as in the main block.",
+  "C4_gap_definition": "Gap_x = L_arm - L_oracle for loss x at the 10% budget (raw regret), each from that loss's own greedy plan ('mean' plan for Gap_a, 'bad' plan for Gap_b). Confirmed by the thinking chat (theory-M3-two-losses L1) before any output was opened."
+ }
+}
