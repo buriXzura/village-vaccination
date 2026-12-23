@@ -2,6 +2,10 @@
 
 Code and saved results for the STCS 6701 final project report by Rahul Prajapat (rp3404).
 
+![One village: what the survey saw, the plan on observed ties, and the plan over the full model's posterior](ideas/figures/village-picture.png)
+
+*One village with 10% of households interviewed and doses for 10%. Larger dots have more ties. Left: the interviewed households (dark) and the ties they reveal. Middle and right: the true network (grey) and the households each plan vaccinates. Regret is 0 for a plan as good as knowing the whole network, and 1 for no better than no doses.*
+
 ## Quick start
 
 ```
